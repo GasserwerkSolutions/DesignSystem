@@ -499,7 +499,9 @@ async function main() {
 
   const browser = await puppeteer.launch({
     headless: "new",
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    // Auf eine neu gezeichnete Oberfläche warten, damit Chrome nach dem
+    // temporären Viewport-Wechsel keinen älteren Frame aufnimmt.
+    args: ["--no-sandbox", "--disable-setuid-sandbox", "--enable-features=CDPScreenshotNewSurface"],
   });
 
   const currentHost = await getHostInfo(browser);
