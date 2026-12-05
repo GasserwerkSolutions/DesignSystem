@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 173486,
-    "gzip": 25749,
-    "brotli": 21648
+    "raw": 173730,
+    "gzip": 25788,
+    "brotli": 21722
   },
   "minified": {
-    "raw": 137864,
-    "gzip": 23927,
-    "brotli": 20553
+    "raw": 138027,
+    "gzip": 23965,
+    "brotli": 20584
   },
   "layers": [
     {

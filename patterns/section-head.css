@@ -74,8 +74,19 @@
       column-gap: var(--space-48);
     }
 
+    /* Eyebrow und Titel stehen links, das Lead rechts neben beiden. Ohne
+       Eyebrow gibt es nur eine Zeile, dann genügt eine. */
+    .section-head--split > :not(.section-head__lead) {
+      grid-column: 1;
+    }
+
     .section-head--split > .section-head__lead {
       grid-column: 2;
+      grid-row: 1;
+    }
+
+    .section-head--split:has(> .section-head__eyebrow) > .section-head__lead {
+      grid-row: 1 / span 2;
     }
   }
 }

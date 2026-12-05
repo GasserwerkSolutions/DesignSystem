@@ -1930,8 +1930,15 @@
           align-items: end;
           column-gap: var(--space-48);
         }
+        .section-head--split > :not(.section-head__lead) {
+          grid-column: 1;
+        }
         .section-head--split > .section-head__lead {
           grid-column: 2;
+          grid-row: 1;
+        }
+        .section-head--split:has(> .section-head__eyebrow) > .section-head__lead {
+          grid-row: 1 / span 2;
         }
       }
     }
@@ -2087,7 +2094,7 @@
           --editorial-split-ratio: 1fr var(--phi);
         }
         .editorial-split--reverse > .editorial-split__media {
-          order: 2;
+          order: -1;
         }
       }
     }

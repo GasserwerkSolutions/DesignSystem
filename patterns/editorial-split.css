@@ -73,8 +73,9 @@
       --editorial-split-ratio: 1fr var(--phi);
     }
 
+    /* Quelltext bleibt Text zuerst; --reverse zieht das Bild optisch nach links. */
     .editorial-split--reverse > .editorial-split__media {
-      order: 2;
+      order: -1;
     }
   }
 }

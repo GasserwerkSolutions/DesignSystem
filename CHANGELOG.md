@@ -30,6 +30,12 @@
   `musikraum`, z. B. weisser Text auf `trust`-Grün 3.36 : 1) stehen in der
   Liste `KNOWN` und brechen den Check nicht; **neue** Verletzungen schon. Wird
   ein Eintrag behoben, meldet der Check ihn zum Streichen.
+- **`section-head--split` und `editorial-split--reverse` taten nicht, was sie
+  versprachen** (beim Dokumentieren des Website-Packs aufgefallen, von der
+  Review bestätigt). Bei Eyebrow + Titel + Lead stand der Titel neben dem
+  Eyebrow statt links; `--reverse` liess das Bild bei Text-zuerst-Markup rechts
+  (`order: 2` auf dem Bild ändert dort nichts). Jetzt stehen Eyebrow und Titel
+  links, das Lead rechts, und `--reverse` zieht das Bild nach links (gemessen).
 - **Website-Pack ohne Verträge.** Die elf Patterns hatten nur einen Einzeiler
   oder gar keinen Kopfkommentar. Jetzt beschreiben sie Stellschrauben
   (CONTRACT), Struktur, Varianten und Regel; `check:patterns` erzwingt das
