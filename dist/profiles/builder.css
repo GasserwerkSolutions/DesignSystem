@@ -1241,6 +1241,12 @@
     background: var(--_btn-bg-active);
     transform: none;
   }
+  .btn--ghost:hover:not(:disabled) {
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--btn-fg) 35%, transparent);
+  }
+  .btn--ghost:active:not(:disabled) {
+    box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--btn-fg) 60%, transparent);
+  }
   .btn:focus-visible {
     outline: var(--focus-ring);
     outline-offset: 2px;
@@ -2091,7 +2097,7 @@
           grid-template-columns: var(--editorial-split-ratio, 1fr 1fr);
         }
         .editorial-split--golden {
-          --editorial-split-ratio: 1fr var(--phi);
+          --editorial-split-ratio: 1fr 1.618fr;
         }
         .editorial-split--reverse > .editorial-split__media {
           order: -1;

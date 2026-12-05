@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 173844,
-    "gzip": 25809,
-    "brotli": 21720
+    "raw": 174094,
+    "gzip": 25842,
+    "brotli": 21751
   },
   "minified": {
-    "raw": 138141,
-    "gzip": 23991,
-    "brotli": 20588
+    "raw": 138359,
+    "gzip": 24029,
+    "brotli": 20645
   },
   "layers": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "label": "components",
-      "raw": 181873,
+      "raw": 182128,
       "files": 57
     }
   ],
@@ -73,7 +73,7 @@
     },
     {
       "name": "button",
-      "raw": 4555
+      "raw": 4810
     },
     {
       "name": "select",

@@ -40,6 +40,10 @@
   gemessen: musikraum dunkel 3.8:1). Hover/Active dunkeln jetzt ab statt die
   Textfarbe aufzuhellen; das Gate misst Secondary-Active sowie Ghost-Hover/-Active.
   Acht Hell-Befunde der Markenfarben (Ghost-Text) kommen zur bekannten Liste.
+- **`editorial-split--golden` stapelte statt zu teilen** (`1fr 1.618` ist als
+  Spurgrösse ungültig; jetzt `1fr 1.618fr`, gemessen 370 : 598 px). Ghost-Button
+  im Dunkelmodus zeigt Hover/Druck zusätzlich mit Rand in Textfarbe, weil
+  Abdunkeln auf fast schwarzem Grund kaum sichtbar ist.
 - **Website-Pack ohne Verträge.** Die elf Patterns hatten nur einen Einzeiler
   oder gar keinen Kopfkommentar. Jetzt beschreiben sie Stellschrauben
   (CONTRACT), Struktur, Varianten und Regel; `check:patterns` erzwingt das

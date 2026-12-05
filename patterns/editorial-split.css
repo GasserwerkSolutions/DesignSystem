@@ -70,7 +70,8 @@
     }
 
     .editorial-split--golden {
-      --editorial-split-ratio: 1fr var(--phi);
+      /* fr-Zahl literal: calc(var(--phi) * 1fr) ist als Spurgrösse ungültig. */
+      --editorial-split-ratio: 1fr 1.618fr;
     }
 
     /* Quelltext bleibt Text zuerst; --reverse zieht das Bild optisch nach links. */

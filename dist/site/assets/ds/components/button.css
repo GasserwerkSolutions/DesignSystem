@@ -85,6 +85,14 @@
   transform: none;
 }
 
+.btn--ghost:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--btn-fg) 35%, transparent);
+}
+
+.btn--ghost:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--btn-fg) 60%, transparent);
+}
+
 .btn:focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
@@ -112,9 +120,9 @@
   --btn-bg: transparent;
   --btn-fg: var(--color-interactive);
   --btn-border: transparent;
-  /* Hell: Tint der Textfarbe. Dunkel: abdunkeln statt aufhellen, denn ein
-     aufgehellter Grund nimmt hellem Text den Kontrast (gemessen: musikraum
-     dunkel 3.8:1 mit Textfarben-Tint, mit Abdunkeln über 4.5:1). */
+  /* Hell: Tint der Textfarbe. Dunkel: abdunkeln (ein Tint in Textfarbe zog
+     musikraum auf 3.8:1, jede Aufhellung ebenso). Auf fast schwarzem Grund
+     sieht man Abdunkeln kaum, darum zeigt ein Rand in Textfarbe Hover/Druck. */
   --btn-bg-hover:  light-dark(color-mix(in oklch, var(--btn-fg) 10%, transparent), color-mix(in oklch, black 22%, transparent));
   --btn-bg-active: light-dark(color-mix(in oklch, var(--btn-fg) 18%, transparent), color-mix(in oklch, black 34%, transparent));
   /* Ghost ist explicit "subtle" — opinionated Theme-Identity-Token
