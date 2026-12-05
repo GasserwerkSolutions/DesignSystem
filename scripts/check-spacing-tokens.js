@@ -61,7 +61,7 @@ for (const dir of ["components", "patterns", "base", "semantic", "state"]) {
 
 (async () => {
   const { chromium } = require("playwright");
-  const browser = await chromium.launch({ executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || undefined, args: ["--no-sandbox"] });
+  const browser = await chromium.launch({ executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || await require("puppeteer").executablePath(), args: ["--no-sandbox"] });
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
   await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
   await page.goto(pathToFileURL(path.join(root, "index.html")).href);
