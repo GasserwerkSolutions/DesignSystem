@@ -215,28 +215,7 @@ const PAIRS = [
 // Verletzungen fehl. Wird ein Eintrag behoben, meldet der Check [fixed]:
 // dann den Eintrag hier löschen, damit die Liste nur schrumpft.
 const KNOWN = new Set([
-  // Ghost-Text in Markenfarbe ist schon auf der Seitenfläche unter 4.5:1; der Tint verschärft nur.
-  "trust/light/ghost button hover text on hover bg",
-  "trust/light/ghost button active text on active bg",
-  "playful/light/ghost button hover text on hover bg",
-  "playful/light/ghost button active text on active bg",
-  "modern/light/ghost button hover text on hover bg",
-  "modern/light/ghost button active text on active bg",
-  "musikraum/light/ghost button hover text on hover bg",
-  "musikraum/light/ghost button active text on active bg",
-  "trust/light/link on body-bg",
-  "trust/light/primary button text on its bg",
-  "trust/dark/primary button text on its bg",
-  "playful/light/link on body-bg",
-  "playful/light/primary button text on its bg",
-  "playful/light/primary button on body-bg (non-text 3:1)",
-  "playful/light/focus ring on body-bg (non-text 3:1)",
-  "playful/light/button focus outline on body-bg (non-text 3:1)",
-  "playful/dark/primary button text on its bg",
-  "modern/light/link on body-bg",
-  "modern/light/primary button text on its bg",
-  "modern/dark/primary button text on its bg",
-  "musikraum/light/link on body-bg",
+  // Leer: alle Markenfarben erfüllen WCAG AA. Neue Ausnahmen nur mit Entscheidung des Inhabers.
 ]);
 
 function rgbToHex([r,g,b]) {

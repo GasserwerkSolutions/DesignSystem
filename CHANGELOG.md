@@ -44,6 +44,13 @@
   Spurgrösse ungültig; jetzt `1fr 1.618fr`, gemessen 370 : 598 px). Ghost-Button
   im Dunkelmodus zeigt Hover/Druck zusätzlich mit Rand in Textfarbe, weil
   Abdunkeln auf fast schwarzem Grund kaum sichtbar ist.
+- **Markenfarben erfüllen WCAG AA.** Entschieden vom Inhaber (Freigabe 2026-12-05):
+  trust, playful, modern und musikraum waren im Hellmodus für Links, Primärbutton-Text
+  und Fokusring unter 4.5:1 bzw. 3:1 (trust 3.36:1, playful 2.87:1, modern 3.76:1,
+  musikraum 3.76:1). Die Hell-Markenfarbe rückt auf die nächstdunklere Stufe (-700,
+  bei trust/playful leicht darüber), Hover auf -800; Dunkelmodus-Links bleiben unverändert.
+  Der Ghost-Button tönt im Hellmodus schwächer, Hover/Druck zeigt zusätzlich einen Rand.
+  Die Liste bekannter Befunde im Kontrast-Gate ist leer, 384 Paare bestehen.
 - **Website-Pack ohne Verträge.** Die elf Patterns hatten nur einen Einzeiler
   oder gar keinen Kopfkommentar. Jetzt beschreiben sie Stellschrauben
   (CONTRACT), Struktur, Varianten und Regel; `check:patterns` erzwingt das

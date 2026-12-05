@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 174094,
-    "gzip": 25842,
-    "brotli": 21751
+    "raw": 174374,
+    "gzip": 25894,
+    "brotli": 21786
   },
   "minified": {
-    "raw": 138359,
-    "gzip": 24029,
-    "brotli": 20645
+    "raw": 138639,
+    "gzip": 24081,
+    "brotli": 20658
   },
   "layers": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "label": "themes",
-      "raw": 24814,
+      "raw": 25096,
       "files": 8
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "label": "components",
-      "raw": 182128,
+      "raw": 182126,
       "files": 57
     }
   ],
@@ -73,7 +73,7 @@
     },
     {
       "name": "button",
-      "raw": 4810
+      "raw": 4808
     },
     {
       "name": "select",
