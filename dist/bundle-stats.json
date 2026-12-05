@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 173730,
-    "gzip": 25788,
-    "brotli": 21722
+    "raw": 173844,
+    "gzip": 25809,
+    "brotli": 21720
   },
   "minified": {
-    "raw": 138027,
-    "gzip": 23965,
-    "brotli": 20584
+    "raw": 138141,
+    "gzip": 23991,
+    "brotli": 20588
   },
   "layers": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "label": "components",
-      "raw": 181538,
+      "raw": 181873,
       "files": 57
     }
   ],
@@ -72,12 +72,12 @@
       "raw": 4919
     },
     {
-      "name": "select",
-      "raw": 4337
+      "name": "button",
+      "raw": 4555
     },
     {
-      "name": "button",
-      "raw": 4220
+      "name": "select",
+      "raw": 4337
     },
     {
       "name": "otp-input",

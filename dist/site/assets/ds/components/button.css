@@ -112,8 +112,11 @@
   --btn-bg: transparent;
   --btn-fg: var(--color-interactive);
   --btn-border: transparent;
-  --btn-bg-hover:  color-mix(in oklch, var(--btn-fg) 10%, transparent);
-  --btn-bg-active: color-mix(in oklch, var(--btn-fg) 18%, transparent);
+  /* Hell: Tint der Textfarbe. Dunkel: abdunkeln statt aufhellen, denn ein
+     aufgehellter Grund nimmt hellem Text den Kontrast (gemessen: musikraum
+     dunkel 3.8:1 mit Textfarben-Tint, mit Abdunkeln über 4.5:1). */
+  --btn-bg-hover:  light-dark(color-mix(in oklch, var(--btn-fg) 10%, transparent), color-mix(in oklch, black 22%, transparent));
+  --btn-bg-active: light-dark(color-mix(in oklch, var(--btn-fg) 18%, transparent), color-mix(in oklch, black 34%, transparent));
   /* Ghost ist explicit "subtle" — opinionated Theme-Identity-Token
      (uppercase, letter-spacing, weight) gehören nicht zu diesem Pattern.
      Sonst werden Topbar-Nav-Items oder secondary Actions visuell zu

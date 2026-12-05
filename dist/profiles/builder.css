@@ -1261,8 +1261,8 @@
     --btn-bg: transparent;
     --btn-fg: var(--color-interactive);
     --btn-border: transparent;
-    --btn-bg-hover: color-mix(in oklch, var(--btn-fg) 10%, transparent);
-    --btn-bg-active: color-mix(in oklch, var(--btn-fg) 18%, transparent);
+    --btn-bg-hover: light-dark(color-mix(in oklch, var(--btn-fg) 10%, transparent), color-mix(in oklch, black 22%, transparent));
+    --btn-bg-active: light-dark(color-mix(in oklch, var(--btn-fg) 18%, transparent), color-mix(in oklch, black 34%, transparent));
     --btn-transform: none;
     --btn-letter: 0;
     --btn-weight: var(--fw-500);

@@ -184,6 +184,30 @@ const PAIRS = [
     bgBase: "body",
     threshold: 4.5,
   },
+  {
+    label: "secondary button active text on active bg",
+    selector: ".btn--secondary:not([disabled])",
+    fgProp: "color",
+    bgHoverVar: "--_btn-bg-active",
+    bgBase: "body",
+    threshold: 4.5,
+  },
+  {
+    label: "ghost button hover text on hover bg",
+    selector: ".btn--ghost:not([disabled])",
+    fgProp: "color",
+    bgHoverVar: "--_btn-bg-hover",
+    bgBase: "body",
+    threshold: 4.5,
+  },
+  {
+    label: "ghost button active text on active bg",
+    selector: ".btn--ghost:not([disabled])",
+    fgProp: "color",
+    bgHoverVar: "--_btn-bg-active",
+    bgBase: "body",
+    threshold: 4.5,
+  },
 ];
 
 // Bekannte, bewusst offene Befunde (Markenfarben der Tones, Entscheidung beim
@@ -191,6 +215,15 @@ const PAIRS = [
 // Verletzungen fehl. Wird ein Eintrag behoben, meldet der Check [fixed]:
 // dann den Eintrag hier löschen, damit die Liste nur schrumpft.
 const KNOWN = new Set([
+  // Ghost-Text in Markenfarbe ist schon auf der Seitenfläche unter 4.5:1; der Tint verschärft nur.
+  "trust/light/ghost button hover text on hover bg",
+  "trust/light/ghost button active text on active bg",
+  "playful/light/ghost button hover text on hover bg",
+  "playful/light/ghost button active text on active bg",
+  "modern/light/ghost button hover text on hover bg",
+  "modern/light/ghost button active text on active bg",
+  "musikraum/light/ghost button hover text on hover bg",
+  "musikraum/light/ghost button active text on active bg",
   "trust/light/link on body-bg",
   "trust/light/primary button text on its bg",
   "trust/dark/primary button text on its bg",

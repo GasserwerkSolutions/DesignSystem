@@ -36,6 +36,10 @@
   Eyebrow statt links; `--reverse` liess das Bild bei Text-zuerst-Markup rechts
   (`order: 2` auf dem Bild ändert dort nichts). Jetzt stehen Eyebrow und Titel
   links, das Lead rechts, und `--reverse` zieht das Bild nach links (gemessen).
+- **Ghost-Button im Dunkelmodus verlor beim Drücken Kontrast** (Review-Befund,
+  gemessen: musikraum dunkel 3.8:1). Hover/Active dunkeln jetzt ab statt die
+  Textfarbe aufzuhellen; das Gate misst Secondary-Active sowie Ghost-Hover/-Active.
+  Acht Hell-Befunde der Markenfarben (Ghost-Text) kommen zur bekannten Liste.
 - **Website-Pack ohne Verträge.** Die elf Patterns hatten nur einen Einzeiler
   oder gar keinen Kopfkommentar. Jetzt beschreiben sie Stellschrauben
   (CONTRACT), Struktur, Varianten und Regel; `check:patterns` erzwingt das
