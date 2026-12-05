@@ -177,6 +177,22 @@ const PAIRS = [
     threshold: 3,
   },
   {
+    label: "primary button hover text on hover bg",
+    selector: ".btn:not(.btn--secondary):not(.btn--ghost):not([disabled])",
+    fgProp: "color",
+    bgHoverVar: "--_btn-bg-hover",
+    bgBase: "body",
+    threshold: 4.5,
+  },
+  {
+    label: "primary button hover on body-bg (non-text 3:1)",
+    selector: ".btn:not(.btn--secondary):not(.btn--ghost):not([disabled])",
+    fgVar: "--_btn-bg-hover",
+    bgFrom: "body",
+    bgProp: "backgroundColor",
+    threshold: 3,
+  },
+  {
     label: "secondary button hover text on hover bg",
     selector: ".btn--secondary:not([disabled])",
     fgProp: "color",
@@ -356,12 +372,16 @@ async function main() {
       console.log(`\n=== ${sec} ===`);
       lastSection = sec;
     }
+    // Fehlende Messung ist ein Fehler, kein Pass: sonst meldet das Gate «keine neuen
+    // Verletzungen», obwohl ein Paar gar nicht gemessen wurde.
     if (r.status === "missing") {
-      console.log(`  [skip] ${r.pair}: element not found`);
+      console.log(`  [FAIL] ${r.pair}: element not found (nicht gemessen)`);
+      failures++;
       continue;
     }
     if (r.status === "skip") {
-      console.log(`  [skip] ${r.pair}: rgb parse failed`);
+      console.log(`  [FAIL] ${r.pair}: rgb parse failed (nicht gemessen)`);
+      failures++;
       continue;
     }
     const key = `${r.tone}/${r.mode}/${r.pair}`;

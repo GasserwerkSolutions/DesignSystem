@@ -50,7 +50,10 @@
   musikraum 3.76:1). Die Hell-Markenfarbe rückt auf die nächstdunklere Stufe (-700,
   bei trust/playful leicht darüber), Hover auf -800; Dunkelmodus-Links bleiben unverändert.
   Der Ghost-Button tönt im Hellmodus schwächer, Hover/Druck zeigt zusätzlich einen Rand.
-  Die Liste bekannter Befunde im Kontrast-Gate ist leer, 384 Paare bestehen.
+  Dunkelmodus-Hover der Primärbuttons bleibt über 4.5:1 (Text) und 3:1 (Rand); Link-Hover
+  (`--color-interactive-dark`) ist im Hellmodus dunkler als die Linkfarbe, auch ohne Animation.
+  Die Liste bekannter Befunde im Kontrast-Gate ist leer, 416 Paare bestehen; eine nicht
+  gemessene Probe zählt jetzt als Fehler statt als Pass.
 - **Website-Pack ohne Verträge.** Die elf Patterns hatten nur einen Einzeiler
   oder gar keinen Kopfkommentar. Jetzt beschreiben sie Stellschrauben
   (CONTRACT), Struktur, Varianten und Regel; `check:patterns` erzwingt das

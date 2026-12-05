@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 174374,
-    "gzip": 25894,
-    "brotli": 21786
+    "raw": 174626,
+    "gzip": 25923,
+    "brotli": 21842
   },
   "minified": {
-    "raw": 138639,
-    "gzip": 24081,
-    "brotli": 20658
+    "raw": 138891,
+    "gzip": 24110,
+    "brotli": 20676
   },
   "layers": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "label": "themes",
-      "raw": 25096,
+      "raw": 25348,
       "files": 8
     },
     {

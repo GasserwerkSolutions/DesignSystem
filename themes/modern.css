@@ -11,7 +11,7 @@
   /* Colors */
   --color-interactive:       light-dark(var(--modern-700), var(--modern-600));
   --color-interactive-light: var(--modern-100);
-  --color-interactive-dark:  var(--modern-700);
+  --color-interactive-dark:  light-dark(var(--modern-800), var(--modern-700));
   --color-focus:             light-dark(var(--modern-700), var(--modern-600));
   --color-focus-ring:        var(--modern-200);
   --color-info:              var(--modern-600);
@@ -34,7 +34,7 @@
 
   /* Button — geometric, kleiner Radius. Padding folgt der Density-Achse. */
   --btn-bg:           var(--modern-700);
-  --btn-bg-hover:     var(--modern-800);
+  --btn-bg-hover:     light-dark(var(--modern-800), color-mix(in oklch, var(--modern-700) 97%, white));
   --btn-fg:           white;
   --btn-radius:       var(--radius-4);
   --btn-weight:       600;

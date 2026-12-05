@@ -35,7 +35,7 @@
 
   /* Button — Padding folgt der Density-Achse (kein Hard-Override). */
   --btn-bg:           var(--trust-700);
-  --btn-bg-hover:     var(--trust-800);
+  --btn-bg-hover:     light-dark(var(--trust-800), color-mix(in oklch, var(--trust-700) 97%, white));
   --btn-fg:           white;
   --btn-radius:       var(--radius-8);
   --btn-weight:       600;
