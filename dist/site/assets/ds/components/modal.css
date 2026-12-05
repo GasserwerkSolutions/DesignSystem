@@ -37,6 +37,9 @@
   max-width: var(--modal-max-width, min(32rem, calc(100% - 2rem)));
   width: 100%;
   max-height: calc(100dvh - 2rem);
+  /* Der Reset setzt margin: 0 auf alles und hebt damit die Zentrierung
+     des UA-Stylesheets für <dialog> auf. Ohne auto öffnet das Modal oben links. */
+  margin: auto;
   overflow: hidden;
   display: flex;
   flex-direction: column;

@@ -1,5 +1,30 @@
 @layer patterns {
-  /** CTA Band Pattern */
+  /**
+   * CTA Band Pattern — Aufforderung zum Handeln am Abschnittsende
+   *
+   * Eine Fläche mit Titel, kurzem Text und ein bis zwei Aktionen. Ab 760px
+   * Container mit --split: Text links, Aktion rechts.
+   *
+   * CONTRACT (optional):
+   *   --cta-band-bg / -fg / -border / -radius / -shadow / -padding / -gap
+   *
+   * Struktur:
+   *   <div class="cta-band cta-band--split">
+   *     <div>
+   *       <h2 class="cta-band__title">Umbau oder Sanierung geplant?</h2>
+   *       <p class="cta-band__text">Schicken Sie uns Fotos und eine kurze Beschreibung.</p>
+   *     </div>
+   *     <div class="cta-band__actions"><a class="btn" href="#kontakt">Vorhaben vorstellen</a></div>
+   *   </div>
+   *
+   * Modifier: .cta-band--center  zentriert Text und Aktionen
+   *           .cta-band--split   Text links, Aktionen rechts (ab 760px)
+   *           .cta-band--strong  invertierte Fläche (--color-bg-inverse)
+   *
+   * Regel: Eine Hauptaktion pro Band. Der Fliesstext nimmt 72 % der
+   * Textfarbe an; auf --strong den Kontrast der Seite prüfen (check:contrast:browser).
+   */
+
 
   .cta-band {
     display: grid;

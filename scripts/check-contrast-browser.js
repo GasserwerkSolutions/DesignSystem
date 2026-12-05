@@ -134,7 +134,59 @@ const PAIRS = [
     bgProp: "backgroundColor",
     threshold: 4.5,
   },
+  // Naked Elemente im Dark-Mode: Links, Primärknopf und Fokusring wurden
+  // bisher nicht gemessen. premium/industrial setzten hier feste Dunkelgrau-
+  // Werte und waren im Dark-Mode praktisch unsichtbar (2.9 : 1 bzw. 1.1 : 1).
+  {
+    label: "link on body-bg",
+    selector: "main p a[href]:not(.btn)",
+    fgProp: "color",
+    bgFrom: "body",
+    bgProp: "backgroundColor",
+    threshold: 4.5,
+  },
+  {
+    label: "primary button text on its bg",
+    selector: ".btn:not(.btn--secondary):not(.btn--ghost):not([disabled])",
+    fgProp: "color",
+    bgProp: "backgroundColor",
+    threshold: 4.5,
+  },
+  {
+    label: "primary button on body-bg (non-text 3:1)",
+    selector: ".btn:not(.btn--secondary):not(.btn--ghost):not([disabled])",
+    fgProp: "backgroundColor",
+    bgFrom: "body",
+    bgProp: "backgroundColor",
+    threshold: 3,
+  },
+  {
+    label: "focus ring on body-bg (non-text 3:1)",
+    selector: "body",
+    fgVar: "--color-focus",
+    bgProp: "backgroundColor",
+    threshold: 3,
+  },
 ];
+
+// Bekannte, bewusst offene Befunde (Markenfarben der Tones, Entscheidung beim
+// Inhaber). Der Check meldet sie als [known] und schlägt nur bei NEUEN
+// Verletzungen fehl. Wird ein Eintrag behoben, meldet der Check [fixed]:
+// dann den Eintrag hier löschen, damit die Liste nur schrumpft.
+const KNOWN = new Set([
+  "trust/light/link on body-bg",
+  "trust/light/primary button text on its bg",
+  "trust/dark/primary button text on its bg",
+  "playful/light/link on body-bg",
+  "playful/light/primary button text on its bg",
+  "playful/light/primary button on body-bg (non-text 3:1)",
+  "playful/light/focus ring on body-bg (non-text 3:1)",
+  "playful/dark/primary button text on its bg",
+  "modern/light/link on body-bg",
+  "modern/light/primary button text on its bg",
+  "modern/dark/primary button text on its bg",
+  "musikraum/light/link on body-bg",
+]);
 
 function rgbToHex([r,g,b]) {
   const h = (n) => Math.round(n).toString(16).padStart(2, "0");
@@ -159,11 +211,14 @@ async function main() {
   });
 
   let results = [];
+  const usedKnown = new Set();
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: 1400, height: 900 });
     await page.goto("file://" + path.resolve(ROOT, "index.html"));
     await new Promise((r) => setTimeout(r, 1000));
+    // Übergänge abschalten: sonst misst der Check Zwischenwerte nach dem Tone-/Mode-Wechsel.
+    await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
 
     for (const tone of TONES) {
       for (const mode of MODES) {
@@ -181,7 +236,7 @@ async function main() {
         for (const pair of PAIRS) {
           // Canvas im Browser-Context konvertiert beliebige CSS-Farben
           // (rgb, oklch, oklab, hsl, color-mix) zuverlässig zu sRGB-Triples.
-          const measure = await page.evaluate(({ sel, fgProp, fgPath, bgProp }) => {
+          const measure = await page.evaluate(({ sel, fgProp, fgPath, fgVar, bgFrom, bgProp }) => {
             const canvas = document.createElement("canvas");
             canvas.width = 1; canvas.height = 1;
             const ctx = canvas.getContext("2d");
@@ -197,9 +252,17 @@ async function main() {
             const el = document.querySelector(sel);
             if (!el) return null;
             const cs = getComputedStyle(el);
-            const bgStr = bgProp ? cs[bgProp] : null;
+            const bgEl = bgFrom ? document.querySelector(bgFrom) : el;
+            const bgStr = bgProp && bgEl ? getComputedStyle(bgEl)[bgProp] : null;
             let fgStr;
-            if (fgPath) {
+            if (fgVar) {
+              // Variable wird über einen Probe-Knoten aufgelöst (light-dark, var()).
+              const probe = document.createElement("span");
+              probe.style.color = `var(${fgVar})`;
+              el.appendChild(probe);
+              fgStr = getComputedStyle(probe).color;
+              probe.remove();
+            } else if (fgPath) {
               const child = el.querySelector(fgPath[0]);
               if (!child) return null;
               fgStr = getComputedStyle(child)[fgPath[1]];
@@ -207,7 +270,7 @@ async function main() {
               fgStr = cs[fgProp];
             }
             return { fg: toRgb(fgStr), bg: toRgb(bgStr) };
-          }, { sel: pair.selector, fgProp: pair.fgProp, fgPath: pair.fgPath, bgProp: pair.bgProp });
+          }, { sel: pair.selector, fgProp: pair.fgProp, fgPath: pair.fgPath, fgVar: pair.fgVar, bgFrom: pair.bgFrom, bgProp: pair.bgProp });
 
           if (!measure) {
             results.push({ tone, mode, pair: pair.label, status: "missing" });
@@ -247,20 +310,27 @@ async function main() {
       console.log(`  [skip] ${r.pair}: rgb parse failed`);
       continue;
     }
-    const mark = r.pass ? "[ok]  " : "[FAIL]";
+    const key = `${r.tone}/${r.mode}/${r.pair}`;
+    const known = KNOWN.has(key);
+    if (known) usedKnown.add(key);
+    const mark = r.pass ? (known ? "[fixed]" : "[ok]  ") : known ? "[known]" : "[FAIL]";
     console.log(
       `  ${mark} ${r.pair}: ${r.ratio.toFixed(2)}:1  ` +
       `(threshold ${r.threshold}:1)  ${rgbToHex(r.fg)} / ${rgbToHex(r.bg)}`
     );
-    if (!r.pass) failures++;
+    if (!r.pass && !known) failures++;
   }
+  const stale = [...KNOWN].filter((k) => results.some((r) => `${r.tone}/${r.mode}/${r.pair}` === k && r.pass));
+  if (stale.length) console.log(`\nBehoben, bitte aus KNOWN streichen:\n  ${stale.join("\n  ")}`);
+  const knownOpen = results.filter((r) => !r.pass && KNOWN.has(`${r.tone}/${r.mode}/${r.pair}`)).length;
+  if (knownOpen) console.log(`\n${knownOpen} bekannte Befunde offen (KNOWN).`);
 
   console.log("");
   if (failures > 0) {
     console.error(`${failures} Verletzung(en) im Browser-Render.`);
     process.exit(1);
   }
-  console.log(`Browser-Check: alle ${results.filter(r => r.pass).length} Paare passen WCAG AA.`);
+  console.log(`Browser-Check: keine neuen Verletzungen (${results.filter(r => r.pass).length} Paare passen WCAG AA).`);
 
   if (!wantCompare) return;
 

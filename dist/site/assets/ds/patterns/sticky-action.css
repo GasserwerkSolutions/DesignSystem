@@ -1,5 +1,28 @@
 @layer patterns {
-  /** Sticky Action Pattern */
+  /**
+   * Sticky Action Pattern — fest am unteren Rand haftende Schnellaktion
+   *
+   * Schwebende Leiste mit ein bis zwei Aktionen (anrufen, Termin anfragen).
+   * Gedacht für schmale Bildschirme, auf denen die Seitenaktion sonst aus
+   * dem Blick scrollt.
+   *
+   * CONTRACT (optional):
+   *   --sticky-action-bg (default fast deckende Fläche)
+   *   --sticky-action-max (default 720px)
+   *
+   * Struktur:
+   *   <div class="sticky-action" aria-label="Schnellkontakt">
+   *     <a class="btn" href="tel:+41440000000">Jetzt anrufen</a>
+   *     <a class="btn btn--ghost" href="#kontakt">Termin anfragen</a>
+   *   </div>
+   *
+   * Modifier: .sticky-action--urgent  Warnfarbe für Notfall-Kontakte
+   *
+   * Regel: Höchstens zwei Aktionen. Sie ersetzt keine Navigation und darf
+   * keinen Seiteninhalt verdecken: am Seitenende bleibt Platz, damit der
+   * Footer erreichbar ist. Neutral benannt (nicht emergency-bar).
+   */
+
 
   .sticky-action {
     position: sticky;

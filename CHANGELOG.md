@@ -4,6 +4,26 @@
 
 ### Behoben
 
+- **Modal öffnete oben links statt mittig.** Der Reset setzt `margin: 0` auf
+  alles und hob damit die Zentrierung des UA-Stylesheets für `<dialog>` auf.
+  `.modal` setzt jetzt `margin: auto` (gemessen: Abweichung von der
+  Bildschirmmitte 344 px / 329 px → 0).
+- **Dark-Mode in `premium`, `industrial` und `minimal`.** Links, Fokusring und
+  Primärknopf waren fest auf dunkle Grautöne gesetzt und im Dark-Modus fast
+  unsichtbar (Knopf `minimal` 1.1 : 1). Die Werte laufen jetzt über
+  `light-dark()`, wie es `earth`, `musikraum` und die übrigen Themes schon tun.
+- **Kontroll-Lücke geschlossen.** `check:contrast:browser` misst neu Link,
+  Primärknopf (Text 4.5 : 1, Fläche 3 : 1) und Fokusring je Tone und Modus und
+  schaltet dafür Übergänge ab (vorher Zwischenwerte nach dem Tone-Wechsel).
+  Zwölf bestehende Befunde der Marken-Tones (`trust`, `playful`, `modern`,
+  `musikraum`, z. B. weisser Text auf `trust`-Grün 3.36 : 1) stehen in der
+  Liste `KNOWN` und brechen den Check nicht; **neue** Verletzungen schon. Wird
+  ein Eintrag behoben, meldet der Check ihn zum Streichen.
+- **Website-Pack ohne Verträge.** Die elf Patterns hatten nur einen Einzeiler
+  oder gar keinen Kopfkommentar. Jetzt beschreiben sie Stellschrauben
+  (CONTRACT), Struktur, Varianten und Regel; `check:patterns` erzwingt das
+  (Website-Pack voll, übrige Module mindestens CONTRACT oder Struktur).
+
 - **`musikraum` lief an den Kontrast- und Visual-Gates vorbei.** Die Tone-Listen
   in `check-contrast.js`, `check-contrast-browser.js` und `check-visual.js`
   waren auf sechs Tones hart kodiert. Neu liest `scripts/_tones.js` die

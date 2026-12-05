@@ -1,4 +1,34 @@
 @layer patterns {
+  /**
+   * Site Header Pattern — Kopfzeile einer Kundenseite
+   *
+   * Marke links, Hauptnavigation rechts. Unter 48rem rutscht die Navigation
+   * in eine eigene Zeile; unter 26.25rem wird der Aktionsknopf volle Breite.
+   *
+   * CONTRACT (optional):
+   *   --site-header-bg        Hintergrund (default Fläche, 92 % deckend)
+   *   --site-header-border    untere Linie (default 1px solid --color-border-light)
+   *   --site-header-backdrop  Unschärfe hinter der Leiste (default blur(16px))
+   *   --site-header-h         Mindesthöhe (default 72px)
+   *   --site-header-nav-gap   Abstand der Navigationspunkte (default --space-20)
+   *
+   * Struktur:
+   *   <header class="site-header site-header--sticky">
+   *     <div class="container site-header__inner">
+   *       <a class="site-header__brand" href="/">Holzbau Beispiel AG</a>
+   *       <nav class="site-header__nav" aria-label="Hauptnavigation">
+   *         <a class="site-header__link" href="/leistung">Umbauen</a>
+   *       </nav>
+   *     </div>
+   *   </header>
+   *
+   * Modifier: .site-header--sticky   bleibt oben stehen
+   *
+   * Regel: Links in der Navigation tragen .site-header__link. Eine Selektion
+   * über alle Links der Kopfzeile ist verboten (check:patterns), sie würde
+   * jeden Link darin erfassen.
+   */
+
   .site-header {
     position: relative;
     z-index: var(--z-dropdown);

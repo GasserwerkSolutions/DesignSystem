@@ -49,6 +49,11 @@ const FORBIDDEN_SELECTOR_PATTERNS = [
   },
 ];
 
+// Module des Website-Packs (aus website.css), für die der volle Header-Vertrag gilt.
+const WEBSITE_MODULES = new Set(
+  [...fs.readFileSync(path.join(PATTERN_DIR, "website.css"), "utf8").matchAll(/@import\s+"\.\/([a-z0-9-]+\.css)"/g)].map((m) => m[1])
+);
+
 function fail(message) {
   console.error(message);
   return 1;
@@ -130,6 +135,30 @@ function checkModules() {
 
     if (!/^\s*@layer\s+patterns\s*\{/.test(source)) {
       console.error(`[patterns] ${mod}: must start with @layer patterns {`);
+      moduleErrors++;
+    }
+
+    // Jedes Pattern dokumentiert seinen Vertrag im Kopfkommentar: Titel,
+    // Stellschrauben (CONTRACT) und Struktur oder Regel. Die Fläche und das
+    // CMS lesen diese Blöcke; ohne sie ist ein Pattern nicht freigegeben.
+    const header = (source.match(/@layer\s+patterns\s*\{\s*\/\*\*([\s\S]*?)\*\//) || [])[1] || "";
+    const missing = [];
+    if (!header.trim()) missing.push("Kopfkommentar (/** … */ direkt nach @layer patterns {)");
+    else {
+      const hasContract = /CONTRACT/i.test(header);
+      const hasStructure = /Struktur\b|Structure\b|Markup:/i.test(header);
+      const hasRule = /Regel/i.test(header);
+      if (WEBSITE_MODULES.has(mod)) {
+        // Website-Pack: vollständiger Vertrag.
+        if (!hasContract) missing.push("CONTRACT (Stellschrauben)");
+        if (!hasStructure) missing.push("Struktur");
+        if (!hasRule) missing.push("Regel");
+      } else if (!hasContract && !hasStructure) {
+        missing.push("CONTRACT oder Struktur");
+      }
+    }
+    if (missing.length) {
+      console.error(`[patterns] ${mod}: Kopfkommentar unvollständig: ${missing.join(", ")}`);
       moduleErrors++;
     }
 

@@ -1,5 +1,44 @@
 @layer patterns {
-  /** Hero Pattern */
+  /**
+   * Hero Pattern — Einstiegsfläche einer Kundenseite
+   *
+   * Eyebrow, Titel, Lead und Aktionen, optional mit Bild daneben. Für
+   * Projektseiten mit grossem Kopfbild gibt es die Varianten im Projekt-Pack
+   * (hero-stage: .hero--head, .hero--stage, .hero--dark).
+   *
+   * CONTRACT (optional):
+   *   --hero-py / --hero-bg / --hero-fg / --hero-gap
+   *   --hero-content-max      Textbreite (default 760px)
+   *   --hero-title-size       (default --font-7xl)
+   *   --hero-lead-size        (default --font-xl)
+   *   --hero-eyebrow-fg / --hero-title-fg / --hero-lead-fg
+   *   --hero-media-radius / --hero-media-shadow
+   *   --hero-min-h            Höhe von .hero--fullbleed (default 72svh)
+   *
+   * Struktur:
+   *   <section class="section hero hero--split hero--soft cq">
+   *     <div class="container hero__inner">
+   *       <div class="hero__content">
+   *         <p class="hero__eyebrow">Zahnarztpraxis für die Familie</p>
+   *         <h1 class="hero__title">Ruhige Zahnmedizin.</h1>
+   *         <p class="hero__lead">…</p>
+   *         <div class="hero__actions"><a class="btn" href="#kontakt">Termin</a></div>
+   *       </div>
+   *       <div class="hero__media"><img src="…" alt="…" width="…" height="…"></div>
+   *     </div>
+   *   </section>
+   *
+   * Modifier: .hero--split      Text und Bild nebeneinander (ab 800px Container)
+   *           .hero--center     zentrierter Text und Aktionen
+   *           .hero--soft       Hintergrund --color-bg-secondary
+   *           .hero--fullbleed  füllt mindestens 72svh
+   *
+   * Regel: .hero--split reagiert auf seinen Container, nicht auf den
+   * Viewport. Ein Vorfahre (hier die Section selbst) braucht .cq.
+   * Pro Seite genau ein <h1>, und das ist der .hero__title.
+   * Bild mit width und height, damit das Layout nicht springt.
+   */
+
 
   .hero {
     --section-py: var(--hero-py, var(--space-96));

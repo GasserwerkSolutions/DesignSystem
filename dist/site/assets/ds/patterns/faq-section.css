@@ -1,5 +1,33 @@
 @layer patterns {
-  /** FAQ Section Pattern */
+  /**
+   * FAQ Section Pattern — Fragen und Antworten
+   *
+   * Hülle für eine Liste von Akkordeons mit einem Section Head darüber.
+   * Das Pattern setzt nur Abstände; Auf- und Zuklappen ist die Komponente
+   * .accordion (native <details>).
+   *
+   * CONTRACT (optional):
+   *   --faq-section-gap (default --space-24)
+   *   --faq-list-gap (default --space-12)
+   *
+   * Struktur:
+   *   <div class="container faq-section">
+   *     <header class="section-head section-head--center">
+   *       <p class="section-head__eyebrow">Fragen</p>
+   *       <h2 class="section-head__title">Häufige Fragen</h2>
+   *     </header>
+   *     <div class="faq-list">
+   *       <details class="accordion">
+   *         <summary class="accordion__summary">Frage?</summary>
+   *         <div class="accordion__content">Antwort.</div>
+   *       </details>
+   *     </div>
+   *   </div>
+   *
+   * Regel: Fragen so schreiben, wie Kundinnen sie stellen. Antworten
+   * stehen vollständig im Inhalt, nicht hinter einem Link.
+   */
+
 
   .faq-section {
     display: grid;
