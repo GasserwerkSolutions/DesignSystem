@@ -45,7 +45,7 @@
 
 .timeline__item {
   display: grid;
-  grid-template-columns: var(--timeline-marker-size, 0.75rem) 1fr;
+  grid-template-columns: var(--timeline-marker-size, var(--space-12)) 1fr;
   column-gap: var(--timeline-marker-gap, var(--space-12));
   position: relative;
 }
@@ -65,8 +65,8 @@
 }
 
 .timeline__marker {
-  width:  var(--timeline-marker-size, 0.75rem);
-  height: var(--timeline-marker-size, 0.75rem);
+  width:  var(--timeline-marker-size, var(--space-12));
+  height: var(--timeline-marker-size, var(--space-12));
   border-radius: var(--radius-full);
   background: var(--marker-bg, var(--card-bg));
   border: 2px solid var(--marker-border, var(--color-border-dark));

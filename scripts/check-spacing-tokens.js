@@ -23,6 +23,8 @@ const RADIUS = [0, 2, 4, 6, 8, 12, 16, 20, 24];
 const STATIC_ALLOW = {
   "components/timeline.css:inset-block-start: 0.4rem": "Linienstart folgt Marker-Mitte (6.4px); Angleichen aendert VRT-Pixel, eigener Schritt",
   "components/timeline.css:margin-block-start: var(--timeline-marker-offset, 0.2rem)": "Marker-Ausrichtung an Textzeile; CONTRACT-Default",
+  "components/avatar-stack.css:margin-inline-start: var(--avatar-stack-overlap, -0.625rem)": "Ueberlappung -10px liegt zwischen den Tokens; Angleichen aendert VRT-Pixel, eigener Schritt",
+  "components/range.css:margin-top: calc((1.125rem - 0.375rem) / -2)": "abgeleitet aus Thumb- und Track-Hoehe (zentriert), kein freier Abstand",
   "components/tree.css:padding-inline-start: calc(var(--tree-item-px, var(--space-8)) + 0.6rem + var(--space-8))": "Einrueckung = Pfeil-Breite 0.6rem",
 };
 // Klasse:Eigenschaft -> Grund (gerendert gemessen)
@@ -33,7 +35,8 @@ const RENDER_ALLOW = new Set([
 ]);
 const IGNORE_CLASS = /^(demo-|scoped-demo|container|section|topbar|grid-|split|stack|cluster|prose|footer|hero|strong|code|kbd|samp)/;
 
-const PROPS = /^\s*(padding(?:-(?:block|inline)(?:-(?:start|end))?|-top|-right|-bottom|-left)?|margin(?:-(?:block|inline)(?:-(?:start|end))?|-top|-right|-bottom|-left)?|gap|row-gap|column-gap|inset(?:-(?:block|inline)(?:-(?:start|end))?)?|border-radius)\s*:\s*([^;{}]+);/;
+const postcss = require("postcss");
+const PROP = /^(padding(?:-(?:block|inline)(?:-(?:start|end))?|-top|-right|-bottom|-left)?|margin(?:-(?:block|inline)(?:-(?:start|end))?|-top|-right|-bottom|-left)?|gap|row-gap|column-gap|inset(?:-(?:block|inline)(?:-(?:start|end))?)?|border-radius)$/;
 const failures = [];
 
 function walk(d) {
@@ -45,16 +48,14 @@ for (const dir of ["components", "patterns", "base", "semantic", "state"]) {
   if (!fs.existsSync(abs)) continue;
   for (const file of walk(abs)) {
     const rel = path.relative(root, file).split(path.sep).join("/");
-    const lines = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " ")).split("\n");
-    lines.forEach((line, i) => {
-      const m = PROPS.exec(line);
-      if (!m) return;
-      const val = m[2].trim();
-      if (STATIC_ALLOW[`${rel}:${m[1]}: ${val}`]) return;
-      // var(--x, fallback): Fallback zaehlt mit, nur Aussen-Literale pruefen wenn kein var() den Wert liefert
-      const stripped = val.replace(/-1px/g, "");
-      const lit = [...stripped.matchAll(/(?<![\w.#-])(\d*\.?\d+)(px|rem)\b/g)].filter((l) => parseFloat(l[1]) !== 0);
-      if (lit.length) failures.push(`${rel}:${i + 1}  ${m[1]}: ${val}  -> Token verwenden`);
+    const ast = postcss.parse(fs.readFileSync(file, "utf8"), { from: file });
+    ast.walkDecls(PROP, (decl) => {
+      const val = decl.value.trim();
+      if (STATIC_ALLOW[`${rel}:${decl.prop}: ${val}`]) return;
+      // Vorzeichenbehaftete Literale; erlaubt sind nur 0 und genau -1px (Border-Ueberlappung).
+      const lit = [...val.matchAll(/(?<![\w.#-])(-?\d*\.?\d+)(px|rem)\b/g)]
+        .filter((l) => parseFloat(l[1]) !== 0 && !(l[1] === "-1" && l[2] === "px"));
+      if (lit.length) failures.push(`${rel}:${decl.source.start.line}  ${decl.prop}: ${val}  -> Token verwenden`);
     });
   }
 }
@@ -82,8 +83,10 @@ for (const dir of ["components", "patterns", "base", "semantic", "state"]) {
           const sp = { pt: cs.paddingTop, pr: cs.paddingRight, pb: cs.paddingBottom, pl: cs.paddingLeft,
             mt: cs.marginTop, mr: cs.marginRight, mb: cs.marginBottom, ml: cs.marginLeft, rg: cs.rowGap, cg: cs.columnGap };
           for (const [k, v] of Object.entries(sp)) { const n = p(v); if (!Number.isNaN(n) && !SPACE.includes(Math.abs(n))) out.push([cls, k, n]); }
-          const r = parseFloat(cs.borderTopLeftRadius);
-          if (r && r < 999 && !RADIUS.includes(r)) out.push([cls, "radius", r]);
+          for (const c of [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius]) {
+            const r = parseFloat(c);
+            if (r && r < 999 && !RADIUS.includes(r)) { out.push([cls, "radius", r]); break; }
+          }
         }
         return out;
       }, { tone, mode, dens, SPACE, RADIUS });

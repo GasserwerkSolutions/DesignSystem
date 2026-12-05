@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 174742,
-    "gzip": 25938,
-    "brotli": 21855
+    "raw": 174773,
+    "gzip": 25943,
+    "brotli": 21856
   },
   "minified": {
-    "raw": 139012,
-    "gzip": 24122,
-    "brotli": 20689
+    "raw": 139022,
+    "gzip": 24116,
+    "brotli": 20666
   },
   "layers": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "label": "components",
-      "raw": 182230,
+      "raw": 182314,
       "files": 57
     }
   ],
@@ -85,7 +85,7 @@
     },
     {
       "name": "timeline",
-      "raw": 4060
+      "raw": 4084
     },
     {
       "name": "spinner",
@@ -188,16 +188,16 @@
       "raw": 2531
     },
     {
+      "name": "range",
+      "raw": 2472
+    },
+    {
       "name": "field",
       "raw": 2439
     },
     {
       "name": "empty-state",
       "raw": 2426
-    },
-    {
-      "name": "range",
-      "raw": 2412
     },
     {
       "name": "steps",
