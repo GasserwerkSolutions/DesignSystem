@@ -1,8 +1,30 @@
 @layer patterns {
   /**
-   * Section Head Pattern
-   * Reusable eyebrow/title/lead block for website sections.
+   * Section Head Pattern — Kopf eines Seitenabschnitts
+   *
+   * Eyebrow, Titel und Lead in fester Reihenfolge. Jeder Abschnitt einer
+   * Kundenseite beginnt damit, damit Abschnitte gleich gelesen werden.
+   *
+   * CONTRACT (optional):
+   *   --section-head-gap / --section-head-max (default 760px) / --section-head-mb
+   *   --section-head-eyebrow-fg / --section-head-title-fg / --section-head-lead-fg
+   *   --section-head-title-size (default --text-size-h2)
+   *   --section-head-lead-size  (default --font-lg)
+   *
+   * Struktur:
+   *   <div class="section-head">
+   *     <p class="section-head__eyebrow">Leitprojekt</p>
+   *     <h2 class="section-head__title">Hochstudhaus, Totalsanierung</h2>
+   *     <p class="section-head__lead">Ein Projekt zeigt die ganze Leistung.</p>
+   *   </div>
+   *
+   * Modifier: .section-head--center  zentriert, mit auto-Rändern
+   *           .section-head--split   Titel links, Lead rechts (ab 760px Container)
+   *
+   * Regel: Der Titel ist eine echte Überschrift (h2 oder h3 je nach Ebene),
+   * nie nur ein formatierter <p>. --split braucht einen .cq-Vorfahren.
    */
+
 
   .section-head {
     display: grid;
@@ -52,8 +74,19 @@
       column-gap: var(--space-48);
     }
 
+    /* Eyebrow und Titel stehen links, das Lead rechts neben beiden. Ohne
+       Eyebrow gibt es nur eine Zeile, dann genügt eine. */
+    .section-head--split > :not(.section-head__lead) {
+      grid-column: 1;
+    }
+
     .section-head--split > .section-head__lead {
       grid-column: 2;
+      grid-row: 1;
+    }
+
+    .section-head--split:has(> .section-head__eyebrow) > .section-head__lead {
+      grid-row: 1 / span 2;
     }
   }
 }

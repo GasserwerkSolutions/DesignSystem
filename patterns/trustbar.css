@@ -1,5 +1,31 @@
 @layer patterns {
-  /** Trustbar Pattern */
+  /**
+   * Trustbar Pattern — Faktenleiste unter dem Einstieg
+   *
+   * Vier kurze Fakten nebeneinander (Öffnungszeiten, Erreichbarkeit, Region).
+   * Schmale Ansicht: untereinander. Ab 640px Container in --trustbar-cols
+   * Spalten.
+   *
+   * CONTRACT (optional):
+   *   --trustbar-cols (default 4) / --trustbar-gap / --trustbar-py
+   *   --trustbar-bg / --trustbar-border
+   *   --trustbar-value-fg / --trustbar-label-fg
+   *
+   * Struktur:
+   *   <section class="trustbar cq" aria-label="Fakten">
+   *     <div class="container trustbar__grid">
+   *       <div class="trustbar__item">
+   *         <strong class="trustbar__value">Mo–Fr</strong>
+   *         <span class="trustbar__label">Sprechzeiten ab 07:30</span>
+   *       </div>
+   *     </div>
+   *   </section>
+   *
+   * Regel: Nur belegbare Fakten, keine Werbeaussagen. Wert kurz halten
+   * (ein bis zwei Wörter), die Erklärung steht im Label. Braucht .cq am
+   * Vorfahren von .trustbar__grid (hier die Section).
+   */
+
 
   .trustbar {
     background: var(--trustbar-bg, var(--color-surface));

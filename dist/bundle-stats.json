@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 172540,
-    "gzip": 25696,
-    "brotli": 21629
+    "raw": 174626,
+    "gzip": 25923,
+    "brotli": 21842
   },
   "minified": {
-    "raw": 136944,
-    "gzip": 23856,
-    "brotli": 20506
+    "raw": 138891,
+    "gzip": 24110,
+    "brotli": 20676
   },
   "layers": [
     {
@@ -18,12 +18,12 @@
     },
     {
       "label": "semantic",
-      "raw": 24312,
+      "raw": 24529,
       "files": 4
     },
     {
       "label": "themes",
-      "raw": 24164,
+      "raw": 25348,
       "files": 8
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "label": "components",
-      "raw": 180775,
+      "raw": 182126,
       "files": 57
     }
   ],
@@ -70,6 +70,10 @@
     {
       "name": "alert",
       "raw": 4919
+    },
+    {
+      "name": "button",
+      "raw": 4808
     },
     {
       "name": "select",
@@ -112,12 +116,8 @@
       "raw": 3739
     },
     {
-      "name": "button",
-      "raw": 3631
-    },
-    {
       "name": "modal",
-      "raw": 3497
+      "raw": 3671
     },
     {
       "name": "switch",

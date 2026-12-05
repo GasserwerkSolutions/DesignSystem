@@ -151,9 +151,6 @@ function compareHostInfo(baseline, current) {
   return drifts;
 }
 
-/** Kombinationen, deren Aufnahme sich auch nach drei Versuchen nicht stabilisiert hat. */
-const unstableCaptures = [];
-
 async function captureCombination(page, { label, tone, mode, entry, capture = "full" }) {
   // networkidle0 ist notwendig: domcontentloaded führt zu Dimension-Drift
   // (Page noch nicht voll gerendert wenn screenshot läuft, Font-Fallback-
@@ -235,40 +232,53 @@ async function captureCombination(page, { label, tone, mode, entry, capture = "f
     )
   ));
 
-  // Aufnahme der ganzen Seite ohne Grössenwechsel des Layout-Viewports.
-  //
-  // Überschriften nutzen clamp() mit vw. `fullPage: true` ändert den Viewport
-  // WÄHREND der Aufnahme (oder rastert über ihn hinaus); dabei löste Chrome
-  // vw uneinheitlich auf. Lokal kippte h1 zwischen 41.8px und 42px (mit und
-  // ohne Scrollbar-Gutter), auf dem CI-Host bis aufs clamp-Minimum (~32px
-  // statt 48px), obwohl getComputedStyle vor und nach der Aufnahme 48px
-  // meldete. Über CDP wird die vollständige Content-Fläche aufgenommen,
-  // während der Layout-Viewport 1280×900 bleibt. Damit behalten vh/svh/dvh,
-  // sticky und fixed ihre reale Bedeutung.
+  // Full-page CDP capture temporarily applies a 1x1 emulated viewport.
+  // A compositor frame with a different layout can reach the screenshot
+  // even when two captures match. Check the visible part against a screenshot
+  // taken without the full-page resize before accepting the full image.
   const client = await page.createCDPSession();
-  const shoot = async () => {
-    const metrics = capture === "full" ? await client.send("Page.getLayoutMetrics") : null;
+  try {
+    const fullPage = capture === "full";
+    const metrics = fullPage ? await client.send("Page.getLayoutMetrics") : null;
     const width = metrics ? Math.ceil(metrics.cssContentSize.width) : VIEWPORT.width;
     const height = metrics ? Math.ceil(metrics.cssContentSize.height) : VIEWPORT.height;
-    const shot = await client.send("Page.captureScreenshot", {
-      format: "png",
-      fromSurface: true,
-      captureBeyondViewport: capture === "full",
-      clip: { x: 0, y: 0, width, height, scale: 1 },
-    });
-    return Buffer.from(shot.data, "base64");
-  };
-  let buf = await shoot();
-  // Selbstkontrolle: zwei Aufnahmen desselben Zustands müssen identisch sein.
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    const again = await shoot();
-    if (Buffer.compare(buf, again) === 0) break;
-    console.log(`  [instabil] ${label}: Aufnahme ${attempt} weicht von der vorherigen ab`);
-    if (attempt === 3) unstableCaptures.push(label);
-    buf = again;
+    const viewport = fullPage ? await client.send("Page.captureScreenshot", { format: "png" }) : null;
+    const reference = viewport ? pngFromBuffer(Buffer.from(viewport.data, "base64")) : null;
+    let previous = null;
+
+    for (let attempt = 1; attempt <= 8; attempt++) {
+      const shot = await client.send("Page.captureScreenshot", {
+        format: "png",
+        fromSurface: true,
+        captureBeyondViewport: fullPage,
+        clip: { x: 0, y: 0, width, height, scale: 1 },
+      });
+      if (previous === shot.data) {
+        return pngFromBuffer(Buffer.from(shot.data, "base64"));
+      }
+      if (reference) {
+        const actual = pngFromBuffer(Buffer.from(shot.data, "base64"));
+        const visible = new PNG({ width: reference.width, height: reference.height });
+        if (actual.width >= visible.width && actual.height >= visible.height) {
+          PNG.bitblt(actual, visible, 0, 0, visible.width, visible.height, 0, 0);
+          const { diffPixels } = diffImages(reference, visible);
+          if (diffPixels <= MAX_DIFF_PIXELS) {
+            previous = shot.data;
+            continue;
+          }
+          console.log(`  [instabil] ${label}: Aufnahme ${attempt} hat ${diffPixels} abweichende Pixel im sichtbaren Ausschnitt`);
+        } else {
+          console.log(`  [instabil] ${label}: Aufnahme ${attempt} ist kleiner als der sichtbare Ausschnitt`);
+        }
+        previous = null;
+      } else {
+        previous = shot.data;
+      }
+    }
+    throw new Error(`Instabile Aufnahme (nicht als Baseline brauchbar): ${label}`);
+  } finally {
+    await client.detach();
   }
-  await client.detach();
-  return pngFromBuffer(buf);
 }
 
 function diffImages(baselinePng, actualPng) {
@@ -489,7 +499,9 @@ async function main() {
 
   const browser = await puppeteer.launch({
     headless: "new",
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    // Auf eine neu gezeichnete Oberfläche warten, damit Chrome nach dem
+    // temporären Viewport-Wechsel keinen älteren Frame aufnimmt.
+    args: ["--no-sandbox", "--disable-setuid-sandbox", "--enable-features=CDPScreenshotNewSurface"],
   });
 
   const currentHost = await getHostInfo(browser);
@@ -612,10 +624,6 @@ async function main() {
   // Tone bei jedem Lauf neu angelegt und nie verglichen.
   if (createdCount > 0 && process.env.CI && !UPDATE) {
     console.error(`${createdCount} Baseline(s) fehlen. Kandidaten liegen als Artefakt am Lauf; sichten und committen.`);
-    process.exit(1);
-  }
-  if (unstableCaptures.length > 0) {
-    console.error(`Instabile Aufnahmen (nicht als Baseline brauchbar): ${unstableCaptures.join(", ")}`);
     process.exit(1);
   }
   if (failCount > 0) process.exit(1);

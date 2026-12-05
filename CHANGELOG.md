@@ -4,6 +4,61 @@
 
 ### Behoben
 
+- **Modal öffnete oben links statt mittig.** Der Reset setzt `margin: 0` auf
+  alles und hob damit die Zentrierung des UA-Stylesheets für `<dialog>` auf.
+  `.modal` setzt jetzt `margin: auto` (gemessen: Abweichung von der
+  Bildschirmmitte 344 px / 329 px → 0).
+- **Dark-Mode in `premium`, `industrial` und `minimal`.** Links, Fokusring und
+  Primärknopf waren fest auf dunkle Grautöne gesetzt und im Dark-Modus fast
+  unsichtbar (Knopf `minimal` 1.1 : 1). Die Werte laufen jetzt über
+  `light-dark()`, wie es `earth`, `musikraum` und die übrigen Themes schon tun.
+- **Tastaturfokus war bei fast allen Tones kaum sichtbar.** 18 Komponenten
+  zeichnen `outline: var(--focus-ring)`, und `--focus-ring` zeigte auf den
+  weichen Halo `--color-focus-ring` (z. B. `trust` 1.01 : 1, `earth` 1.07 : 1
+  auf dem Hintergrund). Neu zeigt `--focus-ring` auf `--color-focus`; der Halo
+  bleibt für Eingabefelder (`--input-focus-ring`). Gemessen wird jetzt der
+  aufgelöste Outline-Wert eines Knopfes (3 : 1).
+- **Sekundär- und Ghost-Knopf erbten den Hover-Hintergrund des Primärknopfs.**
+  Ein Theme setzt `--btn-bg-hover` für den Primärknopf (im Dark-Mode hell);
+  `.btn--secondary` und `.btn--ghost` standen dann mit heller Schrift auf
+  hellem Grund. Beide tönen beim Hover jetzt mit ihrer eigenen Textfarbe
+  (8 % / 10 %); der Check misst Text auf Hover-Grund.
+- **Kontroll-Lücke geschlossen.** `check:contrast:browser` misst neu Link,
+  Primärknopf (Text 4.5 : 1, Fläche 3 : 1) und Fokusring je Tone und Modus und
+  schaltet dafür Übergänge ab (vorher Zwischenwerte nach dem Tone-Wechsel).
+  Dreizehn bestehende Befunde der Marken-Tones (`trust`, `playful`, `modern`,
+  `musikraum`, z. B. weisser Text auf `trust`-Grün 3.36 : 1) stehen in der
+  Liste `KNOWN` und brechen den Check nicht; **neue** Verletzungen schon. Wird
+  ein Eintrag behoben, meldet der Check ihn zum Streichen.
+- **`section-head--split` und `editorial-split--reverse` taten nicht, was sie
+  versprachen** (beim Dokumentieren des Website-Packs aufgefallen, von der
+  Review bestätigt). Bei Eyebrow + Titel + Lead stand der Titel neben dem
+  Eyebrow statt links; `--reverse` liess das Bild bei Text-zuerst-Markup rechts
+  (`order: 2` auf dem Bild ändert dort nichts). Jetzt stehen Eyebrow und Titel
+  links, das Lead rechts, und `--reverse` zieht das Bild nach links (gemessen).
+- **Ghost-Button im Dunkelmodus verlor beim Drücken Kontrast** (Review-Befund,
+  gemessen: musikraum dunkel 3.8:1). Hover/Active dunkeln jetzt ab statt die
+  Textfarbe aufzuhellen; das Gate misst Secondary-Active sowie Ghost-Hover/-Active.
+  Acht Hell-Befunde der Markenfarben (Ghost-Text) kommen zur bekannten Liste.
+- **`editorial-split--golden` stapelte statt zu teilen** (`1fr 1.618` ist als
+  Spurgrösse ungültig; jetzt `1fr 1.618fr`, gemessen 370 : 598 px). Ghost-Button
+  im Dunkelmodus zeigt Hover/Druck zusätzlich mit Rand in Textfarbe, weil
+  Abdunkeln auf fast schwarzem Grund kaum sichtbar ist.
+- **Markenfarben erfüllen WCAG AA.** Entschieden vom Inhaber (Freigabe 2026-12-05):
+  trust, playful, modern und musikraum waren im Hellmodus für Links, Primärbutton-Text
+  und Fokusring unter 4.5:1 bzw. 3:1 (trust 3.36:1, playful 2.87:1, modern 3.76:1,
+  musikraum 3.76:1). Die Hell-Markenfarbe rückt auf die nächstdunklere Stufe (-700,
+  bei trust/playful leicht darüber), Hover auf -800; Dunkelmodus-Links bleiben unverändert.
+  Der Ghost-Button tönt im Hellmodus schwächer, Hover/Druck zeigt zusätzlich einen Rand.
+  Dunkelmodus-Hover der Primärbuttons bleibt über 4.5:1 (Text) und 3:1 (Rand); Link-Hover
+  (`--color-interactive-dark`) ist im Hellmodus dunkler als die Linkfarbe, auch ohne Animation.
+  Die Liste bekannter Befunde im Kontrast-Gate ist leer, 416 Paare bestehen; eine nicht
+  gemessene Probe zählt jetzt als Fehler statt als Pass.
+- **Website-Pack ohne Verträge.** Die elf Patterns hatten nur einen Einzeiler
+  oder gar keinen Kopfkommentar. Jetzt beschreiben sie Stellschrauben
+  (CONTRACT), Struktur, Varianten und Regel; `check:patterns` erzwingt das
+  (Website-Pack voll, übrige Module mindestens CONTRACT oder Struktur).
+
 - **`musikraum` lief an den Kontrast- und Visual-Gates vorbei.** Die Tone-Listen
   in `check-contrast.js`, `check-contrast-browser.js` und `check-visual.js`
   waren auf sechs Tones hart kodiert. Neu liest `scripts/_tones.js` die

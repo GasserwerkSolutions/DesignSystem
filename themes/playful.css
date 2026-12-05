@@ -7,10 +7,10 @@
 
 [data-tone~="playful"] {
   /* Colors */
-  --color-interactive:       var(--playful-600);
+  --color-interactive:       light-dark(color-mix(in oklch, var(--playful-700) 92%, black), var(--playful-600));
   --color-interactive-light: var(--playful-100);
-  --color-interactive-dark:  var(--playful-700);
-  --color-focus:             var(--playful-600);
+  --color-interactive-dark:  light-dark(var(--playful-800), var(--playful-700));
+  --color-focus:             light-dark(var(--playful-700), var(--playful-600));
   --color-focus-ring:        var(--playful-200);
 
   /* Typography */
@@ -34,8 +34,8 @@
   --duration-medium: var(--motion-fast);
 
   /* Button */
-  --btn-bg:           var(--playful-600);
-  --btn-bg-hover:     var(--playful-700);
+  --btn-bg:           var(--playful-700);
+  --btn-bg-hover:     light-dark(var(--playful-800), color-mix(in oklch, var(--playful-700) 97%, white));
   --btn-fg:           white;
   --btn-radius:       var(--radius-20);
   --btn-weight:       700;

@@ -1,5 +1,34 @@
 @layer patterns {
-  /** Editorial Split Pattern */
+  /**
+   * Editorial Split Pattern — Text neben Bild oder Grafik
+   *
+   * Zweispaltig ab 800px Container, darunter untereinander. Für erklärende
+   * Abschnitte mit einem tragenden Bild.
+   *
+   * CONTRACT (optional):
+   *   --editorial-split-gap (default --space-32)
+   *   --editorial-split-align (default center)
+   *   --editorial-split-ratio (default 1fr 1fr)
+   *   --editorial-split-radius (default --radius-2xl)
+   *
+   * Struktur:
+   *   <div class="editorial-split editorial-split--boxed">
+   *     <div class="editorial-split__content">
+   *       <p class="section-head__eyebrow">Für Angstpatienten</p>
+   *       <h2 class="section-head__title">Erst erklären. Dann behandeln.</h2>
+   *       <p>…</p>
+   *     </div>
+   *     <div class="editorial-split__media"><img src="…" alt="…" width="…" height="…"></div>
+   *   </div>
+   *
+   * Modifier: .editorial-split--boxed    Fläche mit Rand und Schatten
+   *           .editorial-split--golden   Verhältnis 1 : Phi
+   *           .editorial-split--reverse  Bild links statt rechts (nur breit)
+   *
+   * Regel: Reihenfolge im Quelltext bleibt Text zuerst, auch bei --reverse
+   * (nur die Optik dreht). Braucht einen .cq-Vorfahren.
+   */
+
 
   .editorial-split {
     display: grid;
@@ -41,11 +70,13 @@
     }
 
     .editorial-split--golden {
-      --editorial-split-ratio: 1fr var(--phi);
+      /* fr-Zahl literal: calc(var(--phi) * 1fr) ist als Spurgrösse ungültig. */
+      --editorial-split-ratio: 1fr 1.618fr;
     }
 
+    /* Quelltext bleibt Text zuerst; --reverse zieht das Bild optisch nach links. */
     .editorial-split--reverse > .editorial-split__media {
-      order: 2;
+      order: -1;
     }
   }
 }

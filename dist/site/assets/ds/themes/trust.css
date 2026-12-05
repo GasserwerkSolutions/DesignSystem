@@ -9,10 +9,10 @@
 
 [data-tone~="trust"] {
   /* Colors */
-  --color-interactive:       var(--trust-600);
+  --color-interactive:       light-dark(color-mix(in oklch, var(--trust-700) 90%, black), var(--trust-600));
   --color-interactive-light: var(--trust-100);
   --color-interactive-dark:  var(--trust-800);
-  --color-focus:             var(--trust-600);
+  --color-focus:             light-dark(color-mix(in oklch, var(--trust-700) 90%, black), var(--trust-600));
   --color-focus-ring:        var(--trust-100);
 
   /* Typography */
@@ -34,8 +34,8 @@
   --easing-medium:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   /* Button — Padding folgt der Density-Achse (kein Hard-Override). */
-  --btn-bg:           var(--trust-600);
-  --btn-bg-hover:     var(--trust-700);
+  --btn-bg:           var(--trust-700);
+  --btn-bg-hover:     light-dark(var(--trust-800), color-mix(in oklch, var(--trust-700) 97%, white));
   --btn-fg:           white;
   --btn-radius:       var(--radius-8);
   --btn-weight:       600;

@@ -190,7 +190,10 @@
   /* Focus */
   --color-focus:      var(--trust-600);
   --color-focus-ring: var(--trust-100);
-  --focus-ring:       3px solid var(--color-focus-ring);
+  /* Der sichtbare Tastaturfokus nutzt --color-focus (kräftig). --color-focus-ring
+     bleibt der weiche Halo für Eingabefelder (--input-focus-ring): als einziger
+     Fokusindikator lag er bei fast allen Tones unter 1.5 : 1. */
+  --focus-ring:       3px solid var(--color-focus);
 
   /* ========================================
      SEMANTIC TYPOGRAPHY

@@ -1,4 +1,31 @@
 @layer patterns {
+  /**
+   * Site Footer Pattern — Fusszeile einer Kundenseite
+   *
+   * Spalten mit Titel und Links (ab 760px Container vier Spalten), darunter
+   * eine Zeile mit Betrieb und rechtlichen Angaben.
+   *
+   * CONTRACT (optional):
+   *   --site-footer-bg (default --color-bg-secondary)
+   *   --site-footer-fg (default --color-text-secondary)
+   *   --site-footer-py (default --space-48)
+   *
+   * Struktur:
+   *   <footer class="site-footer" id="kontakt">
+   *     <div class="container site-footer__inner">
+   *       <div class="site-footer__grid">
+   *         <div><h2 class="site-footer__title">Kontakt</h2>
+   *           <a class="site-footer__link" href="tel:…">044 000 00 00</a></div>
+   *       </div>
+   *       <div class="site-footer__bottom"><span>Betrieb AG</span><span>Impressum · Datenschutz</span></div>
+   *     </div>
+   *   </footer>
+   *
+   * Regel: Impressum und Datenschutz stehen immer in .site-footer__bottom.
+   * Die erste Spalte ist die breiteste (1.3fr) und trägt Name und Adresse.
+   * Braucht einen .cq-Vorfahren für die Spalten.
+   */
+
   .site-footer {
     color: var(--site-footer-fg, var(--color-text-secondary));
     background: var(--site-footer-bg, var(--color-bg-secondary));

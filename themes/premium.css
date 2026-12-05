@@ -7,15 +7,15 @@
 
 [data-tone~="premium"] {
   /* Colors — scoped, nicht mehr in :root */
-  --color-interactive:       var(--gray-900);
-  --color-interactive-light: var(--gray-200);
-  --color-interactive-dark:  var(--gray-950);
+  --color-interactive:       light-dark(var(--gray-900), var(--gray-100));
+  --color-interactive-light: light-dark(var(--gray-200), var(--gray-800));
+  --color-interactive-dark:  light-dark(var(--gray-950), var(--gray-50));
   /* Mode-aware via light-dark — premium-light bleibt extra-kontrastreich,
      dark erbt globale defaults */
   --color-text-primary:      light-dark(var(--gray-950), var(--gray-50));
   --color-text-secondary:    light-dark(var(--gray-700), var(--gray-300));
-  --color-focus:             var(--gray-900);
-  --color-focus-ring:        var(--gray-300);
+  --color-focus:             light-dark(var(--gray-900), var(--gray-100));
+  --color-focus-ring:        light-dark(var(--gray-300), var(--gray-600));
 
   /* Typography */
   --heading-font:        var(--font-serif);
@@ -46,10 +46,10 @@
 
   /* Button — Padding folgt der Density-Achse. Identität via radius+weight+
      letter+transform statt hardcoded Padding (siehe ADR-002, v0.7.2). */
-  --btn-bg:           var(--gray-900);
-  --btn-bg-hover:     var(--gray-800);
-  --btn-fg:           white;
-  --btn-border:       var(--gray-900);
+  --btn-bg:           light-dark(var(--gray-900), var(--gray-100));
+  --btn-bg-hover:     light-dark(var(--gray-800), var(--gray-300));
+  --btn-fg:           light-dark(white, var(--gray-950));
+  --btn-border:       light-dark(var(--gray-900), var(--gray-100));
   --btn-radius:       var(--radius-2);
   --btn-weight:       500;
   --btn-letter:       1px;

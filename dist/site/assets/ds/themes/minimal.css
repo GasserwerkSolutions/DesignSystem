@@ -44,9 +44,9 @@
   --easing-medium:   cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Button — text-artig, minimaler Radius */
-  --btn-bg:           var(--gray-900);
-  --btn-bg-hover:     var(--gray-700);
-  --btn-fg:           white;
+  --btn-bg:           light-dark(var(--gray-900), var(--gray-100));
+  --btn-bg-hover:     light-dark(var(--gray-700), var(--gray-300));
+  --btn-fg:           light-dark(white, var(--gray-950));
   --btn-radius:       var(--radius-2);
   --btn-weight:       500;
   --btn-hover-motion: none;

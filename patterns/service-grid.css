@@ -1,5 +1,34 @@
 @layer patterns {
-  /** Service and Feature Grid Patterns */
+  /**
+   * Service and Feature Grid Patterns — Leistungs- und Merkmalkarten
+   *
+   * Gleich aufgebaute Karten in einem Raster. Service-* und feature-* sind
+   * dieselben Regeln unter zwei Namen: Leistungen bei Betrieben, Merkmale
+   * bei Produkten.
+   *
+   * CONTRACT (optional):
+   *   --service-grid-cols (default 3) / --service-grid-gap
+   *   --service-card-bg / -border / -radius / -shadow / -padding / -gap
+   *   --service-card-icon-size (default 2.75rem)
+   *
+   * Struktur:
+   *   <div class="service-grid">
+   *     <article class="service-card service-card--featured">
+   *       <span class="service-card__icon" aria-hidden="true">✓</span>
+   *       <h3 class="service-card__title">Prophylaxe</h3>
+   *       <p class="service-card__text">…</p>
+   *       <a class="service-card__more" href="#kontakt">Termin planen</a>
+   *     </article>
+   *   </div>
+   *
+   * Modifier: .service-grid--2 / --4        Spaltenzahl (ab 640px Container)
+   *           .service-card--featured       eine hervorgehobene Karte
+   *
+   * Regel: Höchstens eine Karte ist --featured. Das Raster braucht einen
+   * .cq-Vorfahren (es ist selbst nicht der Container). Gleich lange Titel
+   * und Texte halten, sonst wirken die Karten ungleich.
+   */
+
 
   .service-grid,
   .feature-grid {

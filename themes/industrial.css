@@ -7,16 +7,16 @@
 
 [data-tone~="industrial"] {
   /* Colors */
-  --color-interactive:       var(--industrial-600);
-  --color-interactive-light: var(--industrial-100);
-  --color-interactive-dark:  var(--industrial-900);
+  --color-interactive:       light-dark(var(--industrial-600), var(--industrial-400));
+  --color-interactive-light: light-dark(var(--industrial-100), var(--gray-800));
+  --color-interactive-dark:  light-dark(var(--industrial-900), var(--industrial-100));
   /* Mode-aware via light-dark — industrial behält Steel-Identity in light,
      dark folgt globalen defaults */
   --color-text-primary:      light-dark(var(--industrial-900), var(--gray-50));
   --color-text-secondary:    light-dark(var(--industrial-600), var(--gray-300));
   --color-border:            light-dark(var(--industrial-400), var(--gray-700));
-  --color-focus:             var(--industrial-600);
-  --color-focus-ring:        var(--industrial-400);
+  --color-focus:             light-dark(var(--industrial-600), var(--industrial-400));
+  --color-focus-ring:        light-dark(var(--industrial-400), var(--industrial-600));
 
   /* Typography */
   --heading-font:        var(--font-sans);
@@ -39,10 +39,10 @@
   --easing-medium:   cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Button */
-  --btn-bg:           var(--industrial-600);
-  --btn-bg-hover:     var(--industrial-900);
-  --btn-fg:           white;
-  --btn-border:       var(--industrial-600);
+  --btn-bg:           light-dark(var(--industrial-600), var(--industrial-400));
+  --btn-bg-hover:     light-dark(var(--industrial-900), var(--industrial-100));
+  --btn-fg:           light-dark(white, var(--gray-950));
+  --btn-border:       light-dark(var(--industrial-600), var(--industrial-400));
   --btn-radius:       0;
   --btn-weight:       700;
   --btn-letter:       var(--ls-wide);
