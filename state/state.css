@@ -14,7 +14,7 @@
 }
 
 *:focus-visible {
-  border-radius: 2px;
+  border-radius: var(--radius-2);
 }
 
 a:hover {

@@ -1029,7 +1029,7 @@
     outline-offset: 2px;
   }
   *:focus-visible {
-    border-radius: 2px;
+    border-radius: var(--radius-2);
   }
   a:hover {
     color: var(--color-interactive-dark);

@@ -90,7 +90,7 @@
   line-height: 1;
   color: var(--color-text-tertiary);
   border-radius: var(--radius-sm);
-  margin-block-start: -0.125rem;
+  margin-block-start: calc(var(--space-2) * -1);
   flex-shrink: 0;
   transition: background var(--motion-feedback);
 }

@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 174626,
-    "gzip": 25923,
-    "brotli": 21842
+    "raw": 174742,
+    "gzip": 25938,
+    "brotli": 21855
   },
   "minified": {
-    "raw": 138891,
-    "gzip": 24110,
-    "brotli": 20676
+    "raw": 139012,
+    "gzip": 24122,
+    "brotli": 20689
   },
   "layers": [
     {
@@ -33,12 +33,12 @@
     },
     {
       "label": "state",
-      "raw": 4389,
+      "raw": 4401,
       "files": 1
     },
     {
       "label": "components",
-      "raw": 182126,
+      "raw": 182230,
       "files": 57
     }
   ],
@@ -69,7 +69,7 @@
     },
     {
       "name": "alert",
-      "raw": 4919
+      "raw": 4935
     },
     {
       "name": "button",
@@ -77,7 +77,7 @@
     },
     {
       "name": "select",
-      "raw": 4337
+      "raw": 4346
     },
     {
       "name": "otp-input",
@@ -85,7 +85,7 @@
     },
     {
       "name": "timeline",
-      "raw": 4052
+      "raw": 4060
     },
     {
       "name": "spinner",
@@ -137,7 +137,7 @@
     },
     {
       "name": "segmented",
-      "raw": 3197
+      "raw": 3219
     },
     {
       "name": "scroll-spy",
@@ -165,7 +165,7 @@
     },
     {
       "name": "toast",
-      "raw": 2715
+      "raw": 2731
     },
     {
       "name": "callout",
@@ -197,7 +197,7 @@
     },
     {
       "name": "range",
-      "raw": 2396
+      "raw": 2412
     },
     {
       "name": "steps",
@@ -229,7 +229,7 @@
     },
     {
       "name": "kbd",
-      "raw": 1948
+      "raw": 1954
     },
     {
       "name": "pagination",
@@ -265,7 +265,7 @@
     },
     {
       "name": "search",
-      "raw": 1447
+      "raw": 1458
     },
     {
       "name": "trend",
