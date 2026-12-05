@@ -100,12 +100,20 @@
   --btn-bg: transparent;
   --btn-fg: var(--color-text-primary);
   --btn-border: var(--color-border-dark);
+  /* Ein Theme setzt --btn-bg-hover für den Primärknopf (z. B. hellgrau im
+     Dark-Mode). Transparente Varianten dürfen das nicht erben: sonst steht
+     ihre Textfarbe beim Hover auf einem Hintergrund, der für Primärtext
+     gedacht ist. Sie tönen stattdessen mit ihrer eigenen Textfarbe. */
+  --btn-bg-hover:  color-mix(in oklch, var(--btn-fg) 8%, transparent);
+  --btn-bg-active: color-mix(in oklch, var(--btn-fg) 14%, transparent);
 }
 
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: var(--color-interactive);
   --btn-border: transparent;
+  --btn-bg-hover:  color-mix(in oklch, var(--btn-fg) 10%, transparent);
+  --btn-bg-active: color-mix(in oklch, var(--btn-fg) 18%, transparent);
   /* Ghost ist explicit "subtle" — opinionated Theme-Identity-Token
      (uppercase, letter-spacing, weight) gehören nicht zu diesem Pattern.
      Sonst werden Topbar-Nav-Items oder secondary Actions visuell zu

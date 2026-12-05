@@ -12,10 +12,21 @@
   Primärknopf waren fest auf dunkle Grautöne gesetzt und im Dark-Modus fast
   unsichtbar (Knopf `minimal` 1.1 : 1). Die Werte laufen jetzt über
   `light-dark()`, wie es `earth`, `musikraum` und die übrigen Themes schon tun.
+- **Tastaturfokus war bei fast allen Tones kaum sichtbar.** 18 Komponenten
+  zeichnen `outline: var(--focus-ring)`, und `--focus-ring` zeigte auf den
+  weichen Halo `--color-focus-ring` (z. B. `trust` 1.01 : 1, `earth` 1.07 : 1
+  auf dem Hintergrund). Neu zeigt `--focus-ring` auf `--color-focus`; der Halo
+  bleibt für Eingabefelder (`--input-focus-ring`). Gemessen wird jetzt der
+  aufgelöste Outline-Wert eines Knopfes (3 : 1).
+- **Sekundär- und Ghost-Knopf erbten den Hover-Hintergrund des Primärknopfs.**
+  Ein Theme setzt `--btn-bg-hover` für den Primärknopf (im Dark-Mode hell);
+  `.btn--secondary` und `.btn--ghost` standen dann mit heller Schrift auf
+  hellem Grund. Beide tönen beim Hover jetzt mit ihrer eigenen Textfarbe
+  (8 % / 10 %); der Check misst Text auf Hover-Grund.
 - **Kontroll-Lücke geschlossen.** `check:contrast:browser` misst neu Link,
   Primärknopf (Text 4.5 : 1, Fläche 3 : 1) und Fokusring je Tone und Modus und
   schaltet dafür Übergänge ab (vorher Zwischenwerte nach dem Tone-Wechsel).
-  Zwölf bestehende Befunde der Marken-Tones (`trust`, `playful`, `modern`,
+  Dreizehn bestehende Befunde der Marken-Tones (`trust`, `playful`, `modern`,
   `musikraum`, z. B. weisser Text auf `trust`-Grün 3.36 : 1) stehen in der
   Liste `KNOWN` und brechen den Check nicht; **neue** Verletzungen schon. Wird
   ein Eintrag behoben, meldet der Check ihn zum Streichen.

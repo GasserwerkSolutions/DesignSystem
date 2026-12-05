@@ -209,7 +209,7 @@
     --color-border-dark: light-dark(var(--gray-400), var(--gray-600));
     --color-focus: var(--trust-600);
     --color-focus-ring: var(--trust-100);
-    --focus-ring: 3px solid var(--color-focus-ring);
+    --focus-ring: 3px solid var(--color-focus);
     --font-display: var(--font-serif);
     --font-body: var(--font-sans);
     --font-code: var(--font-mono);
@@ -338,7 +338,7 @@
       --code-block-bg: var(--gray-800);
       --code-copy-bg: rgba(255, 255, 255, 0.06);
       --code-copy-hover-bg: rgba(255, 255, 255, 0.12);
-      --focus-ring: 3px solid var(--color-focus-ring);
+      --focus-ring: 3px solid var(--color-focus);
     }
   }
   [data-mode=dark] {
@@ -350,7 +350,7 @@
     --code-block-bg: var(--gray-800);
     --code-copy-bg: rgba(255, 255, 255, 0.06);
     --code-copy-hover-bg: rgba(255, 255, 255, 0.12);
-    --focus-ring: 3px solid var(--color-focus-ring);
+    --focus-ring: 3px solid var(--color-focus);
   }
 }
 
@@ -1254,11 +1254,15 @@
     --btn-bg: transparent;
     --btn-fg: var(--color-text-primary);
     --btn-border: var(--color-border-dark);
+    --btn-bg-hover: color-mix(in oklch, var(--btn-fg) 8%, transparent);
+    --btn-bg-active: color-mix(in oklch, var(--btn-fg) 14%, transparent);
   }
   .btn--ghost {
     --btn-bg: transparent;
     --btn-fg: var(--color-interactive);
     --btn-border: transparent;
+    --btn-bg-hover: color-mix(in oklch, var(--btn-fg) 10%, transparent);
+    --btn-bg-active: color-mix(in oklch, var(--btn-fg) 18%, transparent);
     --btn-transform: none;
     --btn-letter: 0;
     --btn-weight: var(--fw-500);

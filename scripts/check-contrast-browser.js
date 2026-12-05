@@ -167,6 +167,23 @@ const PAIRS = [
     bgProp: "backgroundColor",
     threshold: 3,
   },
+  {
+    // Der Knopf zeichnet outline: var(--focus-ring), also --color-focus-ring
+    // und nicht --color-focus. Gemessen wird der aufgelöste Outline-Wert.
+    label: "button focus outline on body-bg (non-text 3:1)",
+    selector: "body",
+    fgOutline: "var(--focus-ring)",
+    bgProp: "backgroundColor",
+    threshold: 3,
+  },
+  {
+    label: "secondary button hover text on hover bg",
+    selector: ".btn--secondary:not([disabled])",
+    fgProp: "color",
+    bgHoverVar: "--_btn-bg-hover",
+    bgBase: "body",
+    threshold: 4.5,
+  },
 ];
 
 // Bekannte, bewusst offene Befunde (Markenfarben der Tones, Entscheidung beim
@@ -181,6 +198,7 @@ const KNOWN = new Set([
   "playful/light/primary button text on its bg",
   "playful/light/primary button on body-bg (non-text 3:1)",
   "playful/light/focus ring on body-bg (non-text 3:1)",
+  "playful/light/button focus outline on body-bg (non-text 3:1)",
   "playful/dark/primary button text on its bg",
   "modern/light/link on body-bg",
   "modern/light/primary button text on its bg",
@@ -236,7 +254,7 @@ async function main() {
         for (const pair of PAIRS) {
           // Canvas im Browser-Context konvertiert beliebige CSS-Farben
           // (rgb, oklch, oklab, hsl, color-mix) zuverlässig zu sRGB-Triples.
-          const measure = await page.evaluate(({ sel, fgProp, fgPath, fgVar, bgFrom, bgProp }) => {
+          const measure = await page.evaluate(({ sel, fgProp, fgPath, fgVar, fgOutline, bgHoverVar, bgBase, bgFrom, bgProp }) => {
             const canvas = document.createElement("canvas");
             canvas.width = 1; canvas.height = 1;
             const ctx = canvas.getContext("2d");
@@ -253,9 +271,33 @@ async function main() {
             if (!el) return null;
             const cs = getComputedStyle(el);
             const bgEl = bgFrom ? document.querySelector(bgFrom) : el;
-            const bgStr = bgProp && bgEl ? getComputedStyle(bgEl)[bgProp] : null;
+            let bgStr = bgProp && bgEl ? getComputedStyle(bgEl)[bgProp] : null;
+            if (bgHoverVar) {
+              // Hover-Hintergrund (halbtransparent) über die Seitenfläche legen: Probe in
+              // Seitenfarbe, darüber der Hover-Wert; das Canvas mischt beides zu einem Farbwert.
+              // Über einen Probe-Knoten auflösen: der Rohwert enthält light-dark() und var(),
+              // die das Canvas nicht lesen kann (es würde stillschweigend die Seitenfarbe behalten).
+              const probe = document.createElement("span");
+              probe.style.background = `var(${bgHoverVar})`;
+              el.appendChild(probe);
+              const hv = getComputedStyle(probe).backgroundColor;
+              probe.remove();
+              const base = getComputedStyle(document.querySelector(bgBase)).backgroundColor;
+              const c = document.createElement("canvas"); c.width = c.height = 1;
+              const x = c.getContext("2d");
+              x.fillStyle = base; x.fillRect(0, 0, 1, 1);
+              x.fillStyle = hv; x.fillRect(0, 0, 1, 1);
+              const d = x.getImageData(0, 0, 1, 1).data;
+              bgStr = `rgb(${d[0]}, ${d[1]}, ${d[2]})`;
+            }
             let fgStr;
-            if (fgVar) {
+            if (fgOutline) {
+              const probe = document.createElement("span");
+              probe.style.outline = fgOutline;
+              el.appendChild(probe);
+              fgStr = getComputedStyle(probe).outlineColor;
+              probe.remove();
+            } else if (fgVar) {
               // Variable wird über einen Probe-Knoten aufgelöst (light-dark, var()).
               const probe = document.createElement("span");
               probe.style.color = `var(${fgVar})`;
@@ -270,7 +312,7 @@ async function main() {
               fgStr = cs[fgProp];
             }
             return { fg: toRgb(fgStr), bg: toRgb(bgStr) };
-          }, { sel: pair.selector, fgProp: pair.fgProp, fgPath: pair.fgPath, fgVar: pair.fgVar, bgFrom: pair.bgFrom, bgProp: pair.bgProp });
+          }, { sel: pair.selector, fgProp: pair.fgProp, fgPath: pair.fgPath, fgVar: pair.fgVar, fgOutline: pair.fgOutline, bgHoverVar: pair.bgHoverVar, bgBase: pair.bgBase, bgFrom: pair.bgFrom, bgProp: pair.bgProp });
 
           if (!measure) {
             results.push({ tone, mode, pair: pair.label, status: "missing" });

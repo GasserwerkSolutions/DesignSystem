@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 173208,
-    "gzip": 25727,
-    "brotli": 21645
+    "raw": 173486,
+    "gzip": 25749,
+    "brotli": 21648
   },
   "minified": {
-    "raw": 137606,
-    "gzip": 23888,
-    "brotli": 20531
+    "raw": 137864,
+    "gzip": 23927,
+    "brotli": 20553
   },
   "layers": [
     {
@@ -18,7 +18,7 @@
     },
     {
       "label": "semantic",
-      "raw": 24312,
+      "raw": 24529,
       "files": 4
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "label": "components",
-      "raw": 180949,
+      "raw": 181538,
       "files": 57
     }
   ],
@@ -74,6 +74,10 @@
     {
       "name": "select",
       "raw": 4337
+    },
+    {
+      "name": "button",
+      "raw": 4220
     },
     {
       "name": "otp-input",
@@ -114,10 +118,6 @@
     {
       "name": "modal",
       "raw": 3671
-    },
-    {
-      "name": "button",
-      "raw": 3631
     },
     {
       "name": "switch",
