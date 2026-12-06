@@ -40,8 +40,8 @@
 
 .segmented {
   display: inline-flex;
-  gap: var(--segmented-gap, 2px);
-  padding: var(--segmented-gap, 2px);
+  gap: var(--segmented-gap, var(--space-2));
+  padding: var(--segmented-gap, var(--space-2));
   background: var(--segmented-bg, var(--color-bg-tertiary));
   border: 1px solid var(--color-border);
   border-radius: var(--segmented-radius, var(--radius-md));
