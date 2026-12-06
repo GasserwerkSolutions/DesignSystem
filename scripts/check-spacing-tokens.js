@@ -37,7 +37,7 @@ const RENDER_ALLOW = new Set([
 const IGNORE_CLASS = /^(demo-|scoped-demo|container|section|topbar|grid-|split|stack|cluster|prose|footer|hero|strong|code|kbd|samp)/;
 
 const postcss = require("postcss");
-const PROP = /^(padding(?:-(?:block|inline)(?:-(?:start|end))?|-top|-right|-bottom|-left)?|margin(?:-(?:block|inline)(?:-(?:start|end))?|-top|-right|-bottom|-left)?|gap|row-gap|column-gap|inset(?:-(?:block|inline)(?:-(?:start|end))?)?|border-(?:(?:top|bottom)-(?:left|right)-|(?:start|end)-(?:start|end)-)?radius)$/i;
+const PROP = /^(padding(?:-(?:block|inline)(?:-(?:start|end))?|-top|-right|-bottom|-left)?|margin(?:-(?:block|inline)(?:-(?:start|end))?|-top|-right|-bottom|-left)?|gap|row-gap|column-gap|inset(?:-(?:block|inline)(?:-(?:start|end))?)?|top|right|bottom|left|border-(?:(?:top|bottom)-(?:left|right)-|(?:start|end)-(?:start|end)-)?radius)$/i;
 const failures = [];
 
 function walk(d) {
@@ -63,13 +63,19 @@ function staticViolations(css, file) {
 const fixture = `
 .bad { padding: 5px; color: red; gap: 5px; BORDER-TOP-RIGHT-RADIUS: 5PX; }
 .logical { border-start-end-radius: 0.5rem; }
-.good { border-end-start-radius: var(--radius-sm); margin: -1px; inset: 0; }
+.phys { top: 5px; RIGHT: 0.5rem; bottom: 7px; left: 3px; inset-block-start: 5px; }
+.good { border-end-start-radius: var(--radius-sm); margin: -1px; inset: 0; top: var(--space-4); left: calc(var(--space-4) * -1); }
 `;
 assert.deepEqual(staticViolations(fixture, path.join(root, "spacing-fixture.css")), [
   { line: 2, prop: "padding", val: "5px" },
   { line: 2, prop: "gap", val: "5px" },
   { line: 2, prop: "border-top-right-radius", val: "5PX" },
   { line: 3, prop: "border-start-end-radius", val: "0.5rem" },
+  { line: 4, prop: "top", val: "5px" },
+  { line: 4, prop: "right", val: "0.5rem" },
+  { line: 4, prop: "bottom", val: "7px" },
+  { line: 4, prop: "left", val: "3px" },
+  { line: 4, prop: "inset-block-start", val: "5px" },
 ], "Statische Gegenprobe für Abstände und Eckradien");
 
 for (const dir of ["components", "patterns", "base", "semantic", "state"]) {
