@@ -25,7 +25,7 @@
   background-repeat: no-repeat;
   background-position: var(--space-12) center;
   background-size: 1rem 1rem;
-  padding-inline-start: calc(var(--space-12) * 2 + 1rem);
+  padding-inline-start: calc(var(--space-12) * 2 + var(--space-16));
 }
 
 /* Firefox zeigt ein Default-X-Button auf type=search — wegsperren */

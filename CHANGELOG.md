@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+- Abstände und Radien greifen überall auf Tokens durch: Reste roher `px`/`rem`-Werte in alert, toast, range, search, select, kbd, segmented, timeline und state laufen jetzt über `--space-*`/`--radius-*` (pixelgleich, 36 336 Elementmessungen unverändert).
+
+### Added
+- `check:spacing-tokens` (Teil von `check:full`): statisch keine rohen px/rem in Abstands-/Radius-Deklarationen, gerendert liegen padding/margin/gap/radius aller Komponenten über 8 Töne × 2 Modi × 3 Dichten auf der Token-Skala. Ausnahmen stehen mit Grund im Skript.
+
 ### Behoben
 
 - **Modal öffnete oben links statt mittig.** Der Reset setzt `margin: 0` auf
