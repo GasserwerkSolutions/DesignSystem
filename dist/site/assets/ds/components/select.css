@@ -93,7 +93,7 @@
   padding: var(--select-py, var(--density-control-py))
            var(--select-px, var(--density-control-px));
   /* Platz für den Arrow rechts (logical property für RTL-Symmetrie). */
-  padding-inline-end: calc(var(--select-px, var(--density-control-px)) + 1.5rem);
+  padding-inline-end: calc(var(--select-px, var(--density-control-px)) + var(--space-24));
 
   background: var(--select-bg, var(--input-bg));
   color: var(--select-fg, var(--input-text));
