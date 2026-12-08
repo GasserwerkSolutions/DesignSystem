@@ -31,7 +31,7 @@ for (const [, name, rem] of leading) {
     await page.goto(pathToFileURL(path.join(root, "index.html")).href);
     const res = await page.evaluate(() => {
       const host = document.createElement("div");
-      host.style.cssText = "position:absolute;inset-inline-start:0;inset-block-start:0;inline-size:1200px";
+      host.style.cssText = "position:absolute;inset-inline-start:0;inset-block-start:0;inline-size:4000px";
       // Ebene 1..4, in jeder Ebene ein Kind ab Spalte 3 über 12 Spalten, das die nächste Ebene trägt.
       let parent = host; const levels = [];
       for (let i = 0; i < 4; i++) {
@@ -41,9 +41,19 @@ for (const [, name, rem] of leading) {
         g.append(kid, full); parent.append(g); levels.push({ g, kid, full }); parent = kid;
       }
       document.body.append(host);
+      // Abstand und Spaltenbreite aus der Geometrie messen: getComputedStyle liefert
+      // für column-gap je nach Engine den Ausdruck min(…, 2%) statt Pixeln.
+      const measure = (g) => {
+        const a = document.createElement("div"), b = document.createElement("div");
+        a.style.cssText = "--grid-col:1;--grid-span:1;block-size:1px"; b.style.cssText = "--grid-col:2;--grid-span:1;block-size:1px";
+        g.append(a, b);
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        a.remove(); b.remove();
+        return { gap: rb.left - ra.right, col: ra.width };
+      };
       const out = levels.map(({ g, kid, full }) => {
         const cs = getComputedStyle(g), gr = g.getBoundingClientRect(), k = kid.getBoundingClientRect();
-        const gap = parseFloat(cs.columnGap), col = (gr.width - 23 * gap) / 24;
+        const { gap, col } = measure(g);
         return {
           gap, cols: cs.gridTemplateColumns.split(" ").length,
           start: k.left - gr.left, wantStart: 2 * (col + gap),
@@ -63,10 +73,13 @@ for (const [, name, rem] of leading) {
       const nf = document.createElement("div"), nh = document.createElement("div"); nh.style.cssText = "--grid-col:13;--grid-span:12";
       narrow.append(nf, nh); document.body.append(narrow);
       const nr = narrow.getBoundingClientRect();
-      const schmal = { full: nf.getBoundingClientRect().width, end: nh.getBoundingClientRect().right - nr.left, w: nr.width, gap: parseFloat(getComputedStyle(narrow).columnGap) };
+      const schmal = { full: nf.getBoundingClientRect().width, end: nh.getBoundingClientRect().right - nr.left, w: nr.width, gap: measure(narrow).gap };
       narrow.remove();
       host.remove(); return { levels: out, selbst, schmal };
     });
+    // Jede Zahl muss endlich sein, sonst bestünde eine NaN-Prüfung still.
+    const nums = [...res.levels.flatMap(Object.values), ...Object.values(res.selbst), ...Object.values(res.schmal)];
+    if (!nums.every((v) => typeof v !== "number" || Number.isFinite(v))) fails.push("Messwerte enthalten NaN oder Unendlich");
     const sb = res.selbst;
     if (Math.abs(sb.start - sb.half) > 0.5 || Math.abs(sb.width - (sb.half - 24)) > 0.5) fails.push(`Raster als Kind: beginnt bei ${sb.start.toFixed(1)}px, ${sb.width.toFixed(1)}px breit; erwartet ${sb.half.toFixed(1)}px und ${(sb.half - 24).toFixed(1)}px`);
     if (Math.abs(sb.kidStart) > 0.5 || Math.abs(sb.kidWidth - sb.width) > 0.5) fails.push(`Kind eines platzierten Rasters erbt dessen Lage: beginnt bei ${sb.kidStart.toFixed(1)}px, ${sb.kidWidth.toFixed(1)}px statt ${sb.width.toFixed(1)}px breit`);
@@ -77,8 +90,10 @@ for (const [, name, rem] of leading) {
     res.levels.forEach((r, i) => {
       const lv = `Ebene ${i + 1}`;
       if (r.cols !== 24) fails.push(`${lv}: ${r.cols} statt 24 Spalten`);
-      const expGap = Math.min(want[i], r.gw * 0.02);
-      if (Math.abs(r.gap - expGap) > 0.05) fails.push(`${lv}: Spaltenabstand ${r.gap}px statt ${expGap.toFixed(2)}px (${want[i]}px, höchstens 2 % von ${r.gw}px)`);
+      // Bei 4000 px Hostbreite liegt jede Ebene über der 2-%-Grenze: erwartet ist der Nennwert.
+      if (r.gw * 0.02 < want[i]) fails.push(`${lv}: Prüfaufbau zu schmal (${r.gw}px), Nennabstand nicht prüfbar`);
+      const expGap = want[i];
+      if (Math.abs(r.gap - expGap) > 0.05) fails.push(`${lv}: Spaltenabstand ${r.gap}px statt ${expGap}px (Hostbreite ${r.gw}px)`);
       if (Math.abs(r.start - r.wantStart) > 0.5) fails.push(`${lv}: --grid-col:3 beginnt bei ${r.start.toFixed(1)}px statt ${r.wantStart.toFixed(1)}px`);
       if (Math.abs(r.width - r.wantWidth) > 0.5) fails.push(`${lv}: --grid-span:12 ist ${r.width.toFixed(1)}px statt ${r.wantWidth.toFixed(1)}px`);
       if (Math.abs(r.full - r.gw) > 0.5) fails.push(`${lv}: Kind ohne Angaben ist ${r.full.toFixed(1)}px statt ${r.gw.toFixed(1)}px breit`);
