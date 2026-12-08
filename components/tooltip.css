@@ -16,7 +16,10 @@
  *   </span>
  *
  * Modifier (auf .tooltip):
- *   .tooltip--top (default) / --bottom / --start / --end
+ *   .tooltip--top      (default) über dem Host
+ *   .tooltip--bottom   unter dem Host
+ *   .tooltip--start    vor dem Host (inline-start: links in LTR, rechts in RTL)
+ *   .tooltip--end      nach dem Host (inline-end: rechts in LTR, links in RTL)
  */
 
 .tooltip-host {
@@ -70,4 +73,36 @@
   bottom: 100%;
   border-top-color: transparent;
   border-bottom-color: var(--tooltip-bg, var(--gray-900));
+}
+
+/* Seitliche Platzierung über Logical-Properties, sie folgt der
+   Schreibrichtung. translate hebt das translateX(-50%) der Basis auf und
+   zentriert vertikal; Ruhe- und Hover-Transform der Basis gelten weiter. */
+.tooltip--start,
+.tooltip--end {
+  top: 50%;
+  bottom: auto;
+  left: auto;
+  translate: 50% -50%;
+}
+
+.tooltip--start { inset-inline-end: calc(100% + var(--space-xs)); }
+.tooltip--end { inset-inline-start: calc(100% + var(--space-xs)); }
+
+.tooltip--start::after,
+.tooltip--end::after {
+  top: 50%;
+  left: auto;
+  translate: 50% -50%;
+  border-top-color: transparent;
+}
+
+.tooltip--start::after {
+  inset-inline-start: 100%;
+  border-inline-start-color: var(--tooltip-bg, var(--gray-900));
+}
+
+.tooltip--end::after {
+  inset-inline-end: 100%;
+  border-inline-end-color: var(--tooltip-bg, var(--gray-900));
 }

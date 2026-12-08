@@ -74,6 +74,33 @@
 - **Combobox meldete die aktive Option nicht an Screenreader.** Neu
   `aria-activedescendant` auf Search-Input und Trigger, automatische
   Option-ids, Start auf der gewählten Option, Home/End ohne Search-Input.
+- **Sechs Stellen, an denen Kopfkommentar und CSS auseinanderliefen.** Der
+  Kopfkommentar ist der öffentliche Vertrag; vier Tokens standen unter
+  `CONTRACT`, ohne dass irgendein CSS sie las, und zwei Tooltip-Modifier
+  hatten keine Klasse.
+  - `--cmd-item-hover-bg` (Command Palette) wirkt jetzt auf den Zeiger-Hover.
+    Ohne Wert gilt weiter `--cmd-item-active-bg`, das Aussehen bleibt gleich.
+    Das gewählte Item behält seinen Hintergrund auch unter dem Zeiger.
+  - `--modal-padding` setzt den Innenabstand von Header, Body und Actions
+    (Default unverändert `--space-lg`).
+  - `--date-range-separator` liefert das Zeichen eines **leeren**
+    `.date-range__separator` (Default «—»). Steht Text im Element, gilt der
+    Text; bestehendes Markup rendert unverändert. Das Beispiel im Kopf zeigt
+    neu den leeren Separator.
+  - `.tooltip--start` und `.tooltip--end` platzieren den Tooltip vor bzw.
+    nach dem Host, über Logical-Properties und damit in RTL gespiegelt
+    (gemessen in LTR und RTL, Pfeil zeigt zum Host).
+  - `--search-icon-color` ist aus dem Vertrag von `search.css` gestrichen.
+    Das Icon ist eine Data-URI im `background-image` eines `<input>`; dort
+    kommt keine Custom Property an, und ein Input hat kein Pseudo-Element für
+    eine Maske. Der Token hat nie gewirkt.
+- **Modifier-Vorschau der Doku setzte die Klasse aufs falsche Element.** Der
+  Generator suchte `tooltip` mit Wortgrenze und traf `tooltip-host`. Betroffen
+  waren die Vorschauen von Tooltip, Hover-Card, Table (`table-wrap`) und
+  Toast (`toast-stack`); sie zeigten den Modifier nie. Jetzt zählt die ganze
+  Klasse. Tooltip-Tiles schneiden den Tooltip nicht mehr ab.
+- `check:site` misst neu die vier Tooltip-Platzierungen (10 Asserts) und die
+  Wirkung der drei Tokens samt unverändertem Default (9 Asserts).
 
 ### Neu
 

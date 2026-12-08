@@ -103,7 +103,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  padding: var(--space-lg);
+  padding: var(--modal-padding, var(--space-lg));
   border-block-end: 1px solid var(--color-border);
 }
 
@@ -132,7 +132,7 @@
 }
 
 .modal__body {
-  padding: var(--space-lg);
+  padding: var(--modal-padding, var(--space-lg));
   overflow-y: auto;
   flex: 1 1 auto;
 }
@@ -141,7 +141,7 @@
   display: flex;
   gap: var(--space-sm);
   justify-content: flex-end;
-  padding: var(--space-lg);
+  padding: var(--modal-padding, var(--space-lg));
   border-block-start: 1px solid var(--color-border);
   background: var(--color-bg-secondary);
 }

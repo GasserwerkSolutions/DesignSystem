@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 174626,
-    "gzip": 25923,
-    "brotli": 21842
+    "raw": 175635,
+    "gzip": 26055,
+    "brotli": 21972
   },
   "minified": {
-    "raw": 138891,
-    "gzip": 24110,
-    "brotli": 20676
+    "raw": 139723,
+    "gzip": 24244,
+    "brotli": 20809
   },
   "layers": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "label": "components",
-      "raw": 182126,
+      "raw": 184120,
       "files": 57
     }
   ],
@@ -52,16 +52,16 @@
       "raw": 7384
     },
     {
+      "name": "command-palette",
+      "raw": 5923
+    },
+    {
       "name": "popover",
       "raw": 5864
     },
     {
       "name": "file-upload",
       "raw": 5495
-    },
-    {
-      "name": "command-palette",
-      "raw": 5484
     },
     {
       "name": "list-row",
@@ -117,11 +117,15 @@
     },
     {
       "name": "modal",
-      "raw": 3671
+      "raw": 3737
     },
     {
       "name": "switch",
       "raw": 3423
+    },
+    {
+      "name": "date-input",
+      "raw": 3375
     },
     {
       "name": "nav",
@@ -152,16 +156,16 @@
       "raw": 3091
     },
     {
-      "name": "date-input",
-      "raw": 3029
-    },
-    {
       "name": "back-to-top",
       "raw": 3003
     },
     {
       "name": "slider",
       "raw": 2863
+    },
+    {
+      "name": "tooltip",
+      "raw": 2787
     },
     {
       "name": "toast",
@@ -236,10 +240,6 @@
       "raw": 1877
     },
     {
-      "name": "tooltip",
-      "raw": 1774
-    },
-    {
       "name": "panel-list",
       "raw": 1759
     },
@@ -260,12 +260,12 @@
       "raw": 1632
     },
     {
-      "name": "breadcrumbs",
-      "raw": 1518
+      "name": "search",
+      "raw": 1577
     },
     {
-      "name": "search",
-      "raw": 1447
+      "name": "breadcrumbs",
+      "raw": 1518
     },
     {
       "name": "trend",
