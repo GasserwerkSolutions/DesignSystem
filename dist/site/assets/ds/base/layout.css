@@ -99,20 +99,27 @@
 
 /* 24er-Raster: verschachtelbar, jede Ebene hat ihr eigenes Raster.
    Der Spaltenabstand nimmt nach innen ab (24 → 16 → 8 → 4), damit tiefe
-   Ebenen nicht zerfallen. Kinder setzen --col (Startspalte) und --span (Breite).
-   Ohne Angaben nimmt ein Kind die ganze Breite. */
+   Ebenen nicht zerfallen. Ist ein Raster schmal, schrumpft der Abstand auf
+   höchstens 2 % seiner Breite (23 Abstände ≤ 46 %), sonst ragten die Abstände
+   über das Raster hinaus.
+   Kinder setzen --grid-col (Startspalte) und --grid-span (Breite). Ohne Angaben
+   nimmt ein Kind die ganze Breite. Jedes direkte Kind setzt beide Werte
+   zurück, damit es die Lage seines Rasters oder eines Vorfahren nicht erbt;
+   :where() hält die Regel ohne Spezifität, eigene Angaben gewinnen immer. */
 .grid-24 {
   --grid-24-gap: var(--space-24);
-  --grid-col: initial;
-  --grid-span: initial;
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
-  column-gap: var(--grid-24-gap);
+  column-gap: min(var(--grid-24-gap), 2%);
   row-gap: var(--grid-24-row-gap, var(--space-8));
 }
 .grid-24 .grid-24 { --grid-24-gap: var(--space-16); }
 .grid-24 .grid-24 .grid-24 { --grid-24-gap: var(--space-8); }
 .grid-24 .grid-24 .grid-24 .grid-24 { --grid-24-gap: var(--space-4); }
+:where(.grid-24 > *) {
+  --grid-col: initial;
+  --grid-span: initial;
+}
 .grid-24 > * {
   grid-column: var(--grid-col, auto) / span var(--grid-span, 24);
   min-inline-size: 0;

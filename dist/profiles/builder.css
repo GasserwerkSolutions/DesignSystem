@@ -873,11 +873,9 @@
   }
   .grid-24 {
     --grid-24-gap: var(--space-24);
-    --grid-col: initial;
-    --grid-span: initial;
     display: grid;
     grid-template-columns: repeat(24, minmax(0, 1fr));
-    column-gap: var(--grid-24-gap);
+    column-gap: min(var(--grid-24-gap), 2%);
     row-gap: var(--grid-24-row-gap, var(--space-8));
   }
   .grid-24 .grid-24 {
@@ -888,6 +886,10 @@
   }
   .grid-24 .grid-24 .grid-24 .grid-24 {
     --grid-24-gap: var(--space-4);
+  }
+  :where(.grid-24 > *) {
+    --grid-col: initial;
+    --grid-span: initial;
   }
   .grid-24 > * {
     grid-column: var(--grid-col, auto) / span var(--grid-span, 24);

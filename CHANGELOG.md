@@ -6,6 +6,7 @@
 
 - **24er-Raster `.grid-24`.** Verschachtelbar; jede Ebene hat ein eigenes Raster
   mit 24 Spalten. Der Spaltenabstand nimmt nach innen ab (24 → 16 → 8 → 4 px).
+  Bei schmalen Rastern schrumpft der Abstand auf höchstens 2 % der Breite.
   Kinder setzen `--grid-col` (Startspalte) und `--grid-span` (Breite in Spalten), ohne
   Angaben sind sie voll breit. Grundlage für die CMS-Fläche.
 - **Feste Zeilenhöhen `--leading-16` bis `--leading-48`.** Vielfache von 8 px für

@@ -2,8 +2,10 @@
 /**
  * check:grid-24 — prüft das 24er-Raster und die festen Zeilenhöhen.
  *  1. Statisch: jede --leading-*-Stufe ist ein Vielfaches von 8 px und heisst wie ihr Wert.
- *  2. Gerendert: vier verschachtelte .grid-24, Spaltenabstand 24/16/8/4 px,
- *     Kinder mit --grid-col/--grid-span sitzen auf Spaltenkanten ihres Rasters.
+ *  2. Gerendert: vier verschachtelte .grid-24, Spaltenabstand 24/16/8/4 px
+ *     (höchstens 2 % der Rasterbreite), Kinder mit --grid-col/--grid-span sitzen
+ *     auf Spaltenkanten; Kinder eines selbst platzierten Rasters erben dessen Lage
+ *     nicht; ein schmales Raster (320 px) hält volle Kinder in seiner Breite.
  */
 const fs = require("fs");
 const path = require("path");
@@ -52,23 +54,36 @@ for (const [, name, rem] of leading) {
       // Ein Raster, das selbst Kind eines Rasters ist, behält seine Lage aus dem style-Wert.
       const outer = document.createElement("div"); outer.className = "grid-24";
       const inner = document.createElement("div"); inner.className = "grid-24"; inner.style.cssText = "--grid-col:13;--grid-span:12";
-      inner.append(document.createElement("div")); outer.append(inner); host.append(outer);
-      const o = outer.getBoundingClientRect(), n = inner.getBoundingClientRect();
-      const selbst = { start: n.left - o.left, width: n.width, half: (o.width + 24) / 2 };
-      host.remove(); return { levels: out, selbst };
+      const innerKid = document.createElement("div"); innerKid.style.blockSize = "8px";
+      inner.append(innerKid); outer.append(inner); host.append(outer);
+      const o = outer.getBoundingClientRect(), n = inner.getBoundingClientRect(), ik = innerKid.getBoundingClientRect();
+      const selbst = { start: n.left - o.left, width: n.width, half: (o.width + 24) / 2, kidStart: ik.left - n.left, kidWidth: ik.width };
+      // Schmales Raster: 320 px, volles Kind und Kind über 12 Spalten bleiben innerhalb.
+      const narrow = document.createElement("div"); narrow.className = "grid-24"; narrow.style.inlineSize = "320px";
+      const nf = document.createElement("div"), nh = document.createElement("div"); nh.style.cssText = "--grid-col:13;--grid-span:12";
+      narrow.append(nf, nh); document.body.append(narrow);
+      const nr = narrow.getBoundingClientRect();
+      const schmal = { full: nf.getBoundingClientRect().width, end: nh.getBoundingClientRect().right - nr.left, w: nr.width, gap: parseFloat(getComputedStyle(narrow).columnGap) };
+      narrow.remove();
+      host.remove(); return { levels: out, selbst, schmal };
     });
     const sb = res.selbst;
     if (Math.abs(sb.start - sb.half) > 0.5 || Math.abs(sb.width - (sb.half - 24)) > 0.5) fails.push(`Raster als Kind: beginnt bei ${sb.start.toFixed(1)}px, ${sb.width.toFixed(1)}px breit; erwartet ${sb.half.toFixed(1)}px und ${(sb.half - 24).toFixed(1)}px`);
+    if (Math.abs(sb.kidStart) > 0.5 || Math.abs(sb.kidWidth - sb.width) > 0.5) fails.push(`Kind eines platzierten Rasters erbt dessen Lage: beginnt bei ${sb.kidStart.toFixed(1)}px, ${sb.kidWidth.toFixed(1)}px statt ${sb.width.toFixed(1)}px breit`);
+    const sm = res.schmal;
+    if (sm.full > sm.w + 0.5 || sm.end > sm.w + 0.5) fails.push(`Schmales Raster ${sm.w}px: volles Kind ${sm.full.toFixed(1)}px, Kind 13–24 endet bei ${sm.end.toFixed(1)}px`);
+    if (Math.abs(sm.gap - sm.w * 0.02) > 0.05) fails.push(`Schmales Raster ${sm.w}px: Spaltenabstand ${sm.gap}px statt 2 % (${(sm.w * 0.02).toFixed(2)}px)`);
     const want = [24, 16, 8, 4];
     res.levels.forEach((r, i) => {
       const lv = `Ebene ${i + 1}`;
       if (r.cols !== 24) fails.push(`${lv}: ${r.cols} statt 24 Spalten`);
-      if (r.gap !== want[i]) fails.push(`${lv}: Spaltenabstand ${r.gap}px statt ${want[i]}px`);
+      const expGap = Math.min(want[i], r.gw * 0.02);
+      if (Math.abs(r.gap - expGap) > 0.05) fails.push(`${lv}: Spaltenabstand ${r.gap}px statt ${expGap.toFixed(2)}px (${want[i]}px, höchstens 2 % von ${r.gw}px)`);
       if (Math.abs(r.start - r.wantStart) > 0.5) fails.push(`${lv}: --grid-col:3 beginnt bei ${r.start.toFixed(1)}px statt ${r.wantStart.toFixed(1)}px`);
       if (Math.abs(r.width - r.wantWidth) > 0.5) fails.push(`${lv}: --grid-span:12 ist ${r.width.toFixed(1)}px statt ${r.wantWidth.toFixed(1)}px`);
       if (Math.abs(r.full - r.gw) > 0.5) fails.push(`${lv}: Kind ohne Angaben ist ${r.full.toFixed(1)}px statt ${r.gw.toFixed(1)}px breit`);
     });
   } finally { await browser.close(); }
   if (fails.length) { console.error("check:grid-24 FEHLER\n  " + fails.join("\n  ")); process.exit(1); }
-  console.log(`check:grid-24 OK – ${leading.length} Zeilenhöhen auf 8 px, 4 Ebenen 24/16/8/4 px`);
+  console.log(`check:grid-24 OK – ${leading.length} Zeilenhöhen auf 8 px, 4 Ebenen 24/16/8/4 px (höchstens 2 %), Vererbung und 320 px geprüft`);
 })().catch((e) => { console.error(e); process.exit(1); });
