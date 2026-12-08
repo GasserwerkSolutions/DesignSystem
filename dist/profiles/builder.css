@@ -95,6 +95,11 @@
     --lh-tight: 1.2;
     --lh-normal: 1.5;
     --lh-loose: 1.75;
+    --leading-16: 1rem;
+    --leading-24: 1.5rem;
+    --leading-32: 2rem;
+    --leading-40: 2.5rem;
+    --leading-48: 3rem;
     --ls-tight: -0.5px;
     --ls-normal: 0px;
     --ls-wide: 1px;
@@ -865,6 +870,28 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: var(--layout-gap);
+  }
+  .grid-24 {
+    --grid-24-gap: var(--space-24);
+    --grid-col: initial;
+    --grid-span: initial;
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    column-gap: var(--grid-24-gap);
+    row-gap: var(--grid-24-row-gap, var(--space-8));
+  }
+  .grid-24 .grid-24 {
+    --grid-24-gap: var(--space-16);
+  }
+  .grid-24 .grid-24 .grid-24 {
+    --grid-24-gap: var(--space-8);
+  }
+  .grid-24 .grid-24 .grid-24 .grid-24 {
+    --grid-24-gap: var(--space-4);
+  }
+  .grid-24 > * {
+    grid-column: var(--grid-col, auto) / span var(--grid-span, 24);
+    min-inline-size: 0;
   }
   @media (max-width: 1024px) {
     .grid-4 {

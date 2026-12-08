@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Hinzugefügt
+
+- **24er-Raster `.grid-24`.** Verschachtelbar; jede Ebene hat ein eigenes Raster
+  mit 24 Spalten. Der Spaltenabstand nimmt nach innen ab (24 → 16 → 8 → 4 px).
+  Kinder setzen `--grid-col` (Startspalte) und `--grid-span` (Breite in Spalten), ohne
+  Angaben sind sie voll breit. Grundlage für die CMS-Fläche.
+- **Feste Zeilenhöhen `--leading-16` bis `--leading-48`.** Vielfache von 8 px für
+  Text, der auf einem Zeilenraster stehen muss. Die Faktoren `--lh-*` bleiben
+  unverändert; bestehende Komponenten rendern pixelgleich.
+- **`check:grid-24`** prüft die Zeilenhöhen statisch und das Raster gerendert
+  (Spaltenabstand je Ebene, Lage von `--grid-col`/`--grid-span`); läuft in `check:full`.
+
 ### Behoben
 
 - **Modal öffnete oben links statt mittig.** Der Reset setzt `margin: 0` auf
