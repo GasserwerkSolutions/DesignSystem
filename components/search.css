@@ -6,7 +6,9 @@
  * Icon via background-image (kein zusätzliches Element nötig).
  *
  * CONTRACT:
- *   Optional: --search-icon-color
+ *   Keine eigenen Tokens. Das Icon liegt als Data-URI im background-image;
+ *   seine Farbe steht fest im SVG und ist für Custom Properties nicht
+ *   erreichbar.
  *
  * Struktur:
  *   <input type="search" class="search-input" placeholder="Buchungen suchen…">

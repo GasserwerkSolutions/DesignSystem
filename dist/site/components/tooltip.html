@@ -376,7 +376,10 @@
         <section class="site-doc__section">
           <h2>Modifier</h2>
           <ul class="site-modifier-list">
-            <li><code>.tooltip--top</code> — (default) / --bottom / --start / --end</li>
+            <li><code>.tooltip--top</code> — (default) über dem Host</li>
+            <li><code>.tooltip--bottom</code> — unter dem Host</li>
+            <li><code>.tooltip--start</code> — vor dem Host (inline-start: links in LTR, rechts in RTL)</li>
+            <li><code>.tooltip--end</code> — nach dem Host (inline-end: rechts in LTR, links in RTL)</li>
           </ul>
         </section>
 
@@ -389,11 +392,41 @@
       <article class="site-modifier-tile">
         <header class="site-modifier-tile__label">
           <code>.tooltip--top</code>
-          <span class="site-muted">(default) / --bottom / --start / --end</span>
+          <span class="site-muted">(default) über dem Host</span>
         </header>
-        <div class="site-modifier-tile__preview"><span class="tooltip-host tooltip--top">
+        <div class="site-modifier-tile__preview"><span class="tooltip-host">
   <button class="btn btn--ghost">Info</button>
-  <span class="tooltip" role="tooltip">Erklärung zum Button</span>
+  <span class="tooltip tooltip--top" role="tooltip">Erklärung zum Button</span>
+</span></div>
+      </article>
+      <article class="site-modifier-tile">
+        <header class="site-modifier-tile__label">
+          <code>.tooltip--bottom</code>
+          <span class="site-muted">unter dem Host</span>
+        </header>
+        <div class="site-modifier-tile__preview"><span class="tooltip-host">
+  <button class="btn btn--ghost">Info</button>
+  <span class="tooltip tooltip--bottom" role="tooltip">Erklärung zum Button</span>
+</span></div>
+      </article>
+      <article class="site-modifier-tile">
+        <header class="site-modifier-tile__label">
+          <code>.tooltip--start</code>
+          <span class="site-muted">vor dem Host (inline-start: links in LTR, rechts in RTL)</span>
+        </header>
+        <div class="site-modifier-tile__preview"><span class="tooltip-host">
+  <button class="btn btn--ghost">Info</button>
+  <span class="tooltip tooltip--start" role="tooltip">Erklärung zum Button</span>
+</span></div>
+      </article>
+      <article class="site-modifier-tile">
+        <header class="site-modifier-tile__label">
+          <code>.tooltip--end</code>
+          <span class="site-muted">nach dem Host (inline-end: rechts in LTR, links in RTL)</span>
+        </header>
+        <div class="site-modifier-tile__preview"><span class="tooltip-host">
+  <button class="btn btn--ghost">Info</button>
+  <span class="tooltip tooltip--end" role="tooltip">Erklärung zum Button</span>
 </span></div>
       </article>
           </div>

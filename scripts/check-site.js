@@ -729,6 +729,219 @@ async function runModifierPreviews(browser) {
   return errors;
 }
 
+/* Tooltip-Platzierung: die vier Modifier-Tiles müssen den Tooltip an vier
+   verschiedenen Seiten des Hosts zeigen. --start/--end folgen der
+   Schreibrichtung, deshalb wird in LTR und RTL gemessen. Geöffnet wird per
+   Fokus (:focus-within), das ist ohne Mauszeiger reproduzierbar. */
+async function runTooltipPlacement(browser) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1280, height: 900 });
+  await page.goto(
+    "file://" + path.join(SITE_DIR, "components/tooltip.html"),
+    { waitUntil: "load" }
+  );
+  await new Promise((r) => setTimeout(r, 300));
+
+  const measure = async () => {
+    const out = {};
+    const labels = await page.evaluate(() =>
+      [...document.querySelectorAll(".site-modifier-tile code")].map((c) => c.textContent)
+    );
+    for (let i = 0; i < labels.length; i++) {
+      await page.evaluate((idx) => {
+        const tile = document.querySelectorAll(".site-modifier-tile")[idx];
+        tile.querySelector(".tooltip-host button")?.focus();
+      }, i);
+      await new Promise((r) => setTimeout(r, 400));
+      out[labels[i]] = await page.evaluate((idx) => {
+        const tile = document.querySelectorAll(".site-modifier-tile")[idx];
+        const host = tile.querySelector(".tooltip-host");
+        const tip = tile.querySelector(".tooltip");
+        if (!host || !tip) return null;
+        const h = host.getBoundingClientRect();
+        const t = tip.getBoundingClientRect();
+        const arrow = getComputedStyle(tip, "::after");
+        return {
+          onTooltip: tip.classList.length > 1 || idx === 0,
+          opacity: getComputedStyle(tip).opacity,
+          above: t.bottom <= h.top,
+          below: t.top >= h.bottom,
+          left: t.right <= h.left,
+          right: t.left >= h.right,
+          centeredX: Math.abs((t.left + t.right) / 2 - (h.left + h.right) / 2) < 1,
+          centeredY: Math.abs((t.top + t.bottom) / 2 - (h.top + h.bottom) / 2) < 1,
+          /* Der Pfeil ist ein Border-Dreieck: genau eine Seite ist gefärbt. */
+          arrowSide: ["Top", "Right", "Bottom", "Left"].filter(
+            (side) => arrow[`border${side}Color`] !== "rgba(0, 0, 0, 0)"
+          ).join(","),
+        };
+      }, i);
+    }
+    return out;
+  };
+
+  const ltr = await measure();
+  await page.evaluate(() => document.documentElement.setAttribute("dir", "rtl"));
+  await new Promise((r) => setTimeout(r, 200));
+  const rtl = await measure();
+  await page.close();
+
+  const all = (dir) => Object.values(dir);
+  const checks = [
+    ["tooltip: vier Platzierungs-Tiles (--top/--bottom/--start/--end)",
+      [".tooltip--top", ".tooltip--bottom", ".tooltip--start", ".tooltip--end"].every((k) => ltr[k])],
+    ["tooltip: Modifier sitzt auf .tooltip, nicht auf .tooltip-host",
+      all(ltr).every((m) => m && m.onTooltip)],
+    ["tooltip: bei Fokus sichtbar (opacity 1) in allen Platzierungen",
+      all(ltr).every((m) => m && m.opacity === "1")],
+    ["tooltip--top (default): über dem Host, horizontal mittig, Pfeil nach unten",
+      ltr[".tooltip--top"]?.above && ltr[".tooltip--top"]?.centeredX && ltr[".tooltip--top"]?.arrowSide === "Top"],
+    ["tooltip--bottom: unter dem Host, horizontal mittig, Pfeil nach oben",
+      ltr[".tooltip--bottom"]?.below && ltr[".tooltip--bottom"]?.centeredX && ltr[".tooltip--bottom"]?.arrowSide === "Bottom"],
+    ["tooltip--start: LTR links vom Host, vertikal mittig, Pfeil zum Host",
+      ltr[".tooltip--start"]?.left && ltr[".tooltip--start"]?.centeredY && ltr[".tooltip--start"]?.arrowSide === "Left"],
+    ["tooltip--end: LTR rechts vom Host, vertikal mittig, Pfeil zum Host",
+      ltr[".tooltip--end"]?.right && ltr[".tooltip--end"]?.centeredY && ltr[".tooltip--end"]?.arrowSide === "Right"],
+    ["tooltip--start: RTL rechts vom Host, Pfeil zum Host",
+      rtl[".tooltip--start"]?.right && rtl[".tooltip--start"]?.centeredY && rtl[".tooltip--start"]?.arrowSide === "Right"],
+    ["tooltip--end: RTL links vom Host, Pfeil zum Host",
+      rtl[".tooltip--end"]?.left && rtl[".tooltip--end"]?.centeredY && rtl[".tooltip--end"]?.arrowSide === "Left"],
+    ["tooltip--top/--bottom: in RTL unverändert über/unter dem Host",
+      rtl[".tooltip--top"]?.above && rtl[".tooltip--bottom"]?.below],
+  ];
+  let errors = 0;
+  for (const [label, ok] of checks) {
+    console.log(`  [${ok ? "ok" : "FAIL"}] ${label}`);
+    if (!ok) errors++;
+  }
+  if (errors) {
+    console.log(`        ltr:`, JSON.stringify(ltr));
+    console.log(`        rtl:`, JSON.stringify(rtl));
+  }
+  return errors;
+}
+
+/* Contract-Tokens müssen wirken: jeder Token wird am Element gesetzt und der
+   berechnete Stil gemessen. Ohne Token muss der bisherige Wert gelten, sonst
+   hätte das Nachziehen des Vertrags das Aussehen verändert. */
+async function runContractTokens(browser) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1280, height: 900 });
+  const open = async (name) => {
+    await page.goto(
+      "file://" + path.join(SITE_DIR, `components/${name}.html`),
+      { waitUntil: "load" }
+    );
+    await new Promise((r) => setTimeout(r, 300));
+  };
+
+  /* --modal-padding: Header, Body und Actions. */
+  await open("modal");
+  const modal = await page.evaluate(() => {
+    const dlg = document.querySelector(".site-example__preview .modal");
+    if (!dlg) return null;
+    const parts = [".modal__header", ".modal__body", ".modal__actions"].map((s) => dlg.querySelector(s));
+    const read = () => parts.map((el) => (el ? getComputedStyle(el).padding : null));
+    const probe = document.createElement("div");
+    probe.style.padding = "var(--space-lg)";
+    dlg.appendChild(probe);
+    const spaceLg = getComputedStyle(probe).padding;
+    probe.remove();
+    const before = read();
+    dlg.style.setProperty("--modal-padding", "7px");
+    const after = read();
+    return { spaceLg, before, after };
+  });
+
+  /* --cmd-item-hover-bg: Hover getrennt vom gewählten Item. */
+  await open("command-palette");
+  const cmdSetup = await page.evaluate(() => {
+    const dlg = document.querySelector(".site-example__preview .cmd-palette");
+    if (!dlg) return false;
+    dlg.style.setProperty("--cmd-item-active-bg", "rgb(10, 20, 30)");
+    dlg.showModal();
+    const items = dlg.querySelectorAll(".cmd-palette__item");
+    if (items.length < 2) return false;
+    items[0].setAttribute("data-probe", "selected");
+    items[0].setAttribute("aria-selected", "true");
+    items[1].setAttribute("data-probe", "hover");
+    return true;
+  });
+  let cmd = null;
+  if (cmdSetup) {
+    await new Promise((r) => setTimeout(r, 400));
+    const bg = (probe) =>
+      page.evaluate(
+        (p) => getComputedStyle(document.querySelector(`[data-probe="${p}"]`)).backgroundColor,
+        probe
+      );
+    const setHoverToken = (value) =>
+      page.evaluate((v) => {
+        const dlg = document.querySelector(".site-example__preview .cmd-palette");
+        if (v) dlg.style.setProperty("--cmd-item-hover-bg", v);
+        else dlg.style.removeProperty("--cmd-item-hover-bg");
+      }, value);
+    cmd = {};
+    await page.hover('[data-probe="hover"]');
+    cmd.hoverFallback = await bg("hover");
+    await setHoverToken("rgb(40, 50, 60)");
+    cmd.hoverToken = await bg("hover");
+    cmd.selectedUnhovered = await bg("selected");
+    await page.hover('[data-probe="selected"]');
+    cmd.selectedHovered = await bg("selected");
+    cmd.restAfterLeave = await bg("hover");
+  }
+
+  /* --date-range-separator: Zeichen des leeren Separators. */
+  await open("date-input");
+  const date = await page.evaluate(() => {
+    const range = document.querySelector(".site-example__preview .date-range");
+    const sep = range?.querySelector(".date-range__separator");
+    if (!sep) return null;
+    const content = () => getComputedStyle(sep, "::before").content;
+    const out = { empty: sep.textContent === "", byDefault: content(), width: sep.getBoundingClientRect().width };
+    range.style.setProperty("--date-range-separator", '"bis"');
+    out.byToken = content();
+    sep.textContent = "–";
+    out.withText = content();
+    return out;
+  });
+
+  await page.close();
+
+  const checks = [
+    ["--modal-padding: ohne Token gilt --space-lg in Header, Body, Actions",
+      modal && modal.before.every((p) => p === modal.spaceLg)],
+    ["--modal-padding: Token wirkt auf Header, Body, Actions",
+      modal && modal.after.every((p) => p === "7px")],
+    ["--cmd-item-hover-bg: ohne Token gilt beim Hover der Active-Hintergrund",
+      cmd && cmd.hoverFallback === "rgb(10, 20, 30)"],
+    ["--cmd-item-hover-bg: Token färbt den Hover",
+      cmd && cmd.hoverToken === "rgb(40, 50, 60)"],
+    ["--cmd-item-hover-bg: gewähltes Item behält --cmd-item-active-bg, auch unter dem Zeiger",
+      cmd && cmd.selectedUnhovered === "rgb(10, 20, 30)" && cmd.selectedHovered === "rgb(10, 20, 30)"],
+    ["--cmd-item-hover-bg: ohne Zeiger kein Hintergrund",
+      cmd && cmd.restAfterLeave === "rgba(0, 0, 0, 0)"],
+    ["--date-range-separator: leerer Separator zeigt den Default \"—\"",
+      date && date.empty && date.byDefault === '"—"' && date.width > 0],
+    ["--date-range-separator: Token ersetzt das Zeichen",
+      date && date.byToken === '"bis"'],
+    ["--date-range-separator: Text im Markup hat Vorrang (kein ::before)",
+      date && date.withText === "none"],
+  ];
+  let errors = 0;
+  for (const [label, ok] of checks) {
+    console.log(`  [${ok ? "ok" : "FAIL"}] ${label}`);
+    if (!ok) errors++;
+  }
+  if (errors) {
+    console.log(`        modal:`, JSON.stringify(modal));
+    console.log(`        cmd:`, JSON.stringify(cmd));
+    console.log(`        date:`, JSON.stringify(date));
+  }
+  return errors;
+}
+
 async function runUrlState(browser) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
@@ -967,6 +1180,10 @@ async function runFoundationsEdit(browser) {
   const headerErrs = await runHeaderNav(browser);
   console.log("[check-site] Modifier-Previews:");
   const modErrs = await runModifierPreviews(browser);
+  console.log("[check-site] Tooltip-Platzierung:");
+  const tooltipErrs = await runTooltipPlacement(browser);
+  console.log("[check-site] Contract-Tokens:");
+  const contractErrs = await runContractTokens(browser);
   console.log("[check-site] RTL-Support:");
   const rtlErrs = await runRtlSupport(browser);
   console.log("[check-site] CLEAR 4 P2 — Exit-Path-Enforcement:");
@@ -974,7 +1191,7 @@ async function runFoundationsEdit(browser) {
   console.log("[check-site] CLEAR 4 P5 — Reduced-Motion-Wahrheit:");
   const rmErrs = await runReducedMotionTruth(browser);
   await browser.close();
-  const total = parserErrs + smokeErrs + interactionErrs + foundationErrs + themeGenErrs + editorErrs + cqErrs + urlStateErrs + headerErrs + modErrs + rtlErrs + exitErrs + rmErrs;
+  const total = parserErrs + smokeErrs + interactionErrs + foundationErrs + themeGenErrs + editorErrs + cqErrs + urlStateErrs + headerErrs + modErrs + tooltipErrs + contractErrs + rtlErrs + exitErrs + rmErrs;
   console.log(
     total === 0
       ? "[check-site] passed."

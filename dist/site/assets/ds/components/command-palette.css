@@ -12,7 +12,8 @@
  *   Optional:
  *     --cmd-bg, --cmd-fg, --cmd-radius, --cmd-shadow
  *     --cmd-search-bg, --cmd-list-bg
- *     --cmd-item-hover-bg, --cmd-item-active-bg
+ *     --cmd-item-hover-bg    Zeiger-Hover; ohne Wert gilt der Active-Hintergrund
+ *     --cmd-item-active-bg   gewähltes Item (aria-selected oder Active-Klasse)
  *     --cmd-max-w, --cmd-max-h
  *
  * Struktur:
@@ -133,9 +134,19 @@
   font-size: var(--font-sm);
 }
 
-.cmd-palette__item:hover,
+/* Ohne --cmd-item-hover-bg sehen Hover und Auswahl gleich aus. */
+.cmd-palette__item:hover {
+  background: var(
+    --cmd-item-hover-bg,
+    var(--cmd-item-active-bg, var(--color-interactive-light))
+  );
+  color: var(--color-interactive-dark);
+}
+
+/* Nach dem Hover: das gewählte Item behält seinen Hintergrund. */
 .cmd-palette__item[aria-selected="true"],
-.cmd-palette__item--active {
+.cmd-palette__item--active,
+.cmd-palette__item--active:hover {
   background: var(--cmd-item-active-bg, var(--color-interactive-light));
   color: var(--color-interactive-dark);
 }
