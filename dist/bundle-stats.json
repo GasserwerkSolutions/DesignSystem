@@ -1,19 +1,19 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 175782,
-    "gzip": 26071,
-    "brotli": 21964
+    "raw": 176535,
+    "gzip": 26242,
+    "brotli": 22078
   },
   "minified": {
-    "raw": 139854,
-    "gzip": 24251,
-    "brotli": 20805
+    "raw": 140461,
+    "gzip": 24396,
+    "brotli": 20884
   },
   "layers": [
     {
       "label": "tokens",
-      "raw": 9578,
+      "raw": 9982,
       "files": 1
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "label": "base",
-      "raw": 14262,
+      "raw": 15485,
       "files": 4
     },
     {

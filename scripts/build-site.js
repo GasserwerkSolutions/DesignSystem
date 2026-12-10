@@ -427,7 +427,7 @@ function tokenKind(token) {
   if (/^--font-(serif|sans|mono)|^--heading-font/.test(n)) return "font-family";
   if (/^--font-|^--text-size-|^--body-size/.test(n)) return "font-size";
   if (/^--fw-|^--text-weight-|^--heading-weight/.test(n)) return "font-weight";
-  if (/^--lh-|^--text-line-height-|^--heading-line-height|^--body-line-height/.test(n)) return "line-height";
+  if (/^--lh-|^--leading-|^--text-line-height-|^--heading-line-height|^--body-line-height/.test(n)) return "line-height";
   if (/^--ls-/.test(n)) return "letter-spacing";
   if (/^--motion-|^--duration-/.test(n)) return "duration";
   if (/^--ease-|^--easing-/.test(n)) return "easing";

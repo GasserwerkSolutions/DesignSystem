@@ -158,6 +158,15 @@
   --lh-normal: 1.5;
   --lh-loose:  1.75;
 
+  /* Feste Zeilenhöhen auf dem 8-px-Raster. Die Faktoren oben ergeben je nach
+     Schriftgrösse krumme Werte (14 × 1.5 = 21 px); wo Text auf ein Zeilenraster
+     muss (CMS-Fläche, Karten), gelten diese Werte. */
+  --leading-16: 1rem;     /* 16px */
+  --leading-24: 1.5rem;   /* 24px */
+  --leading-32: 2rem;     /* 32px */
+  --leading-40: 2.5rem;   /* 40px */
+  --leading-48: 3rem;     /* 48px */
+
   /* Letter Spacing (px — typografische Feinjustierung,
      bewusst nicht in em für konsistente Wirkung) */
   --ls-tight:  -0.5px;
