@@ -32,7 +32,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--kbd-py, 0.125rem) var(--kbd-px, var(--space-6));
+  padding: var(--kbd-py, var(--space-2)) var(--kbd-px, var(--space-6));
   background: var(--kbd-bg, var(--color-surface));
   color: var(--kbd-fg, var(--color-text-primary));
   border: 1px solid var(--kbd-border, var(--color-border-dark));

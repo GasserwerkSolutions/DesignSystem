@@ -1,14 +1,14 @@
 {
   "version": "0.32.0",
   "bundle": {
-    "raw": 175379,
-    "gzip": 26094,
-    "brotli": 21936
+    "raw": 176535,
+    "gzip": 26242,
+    "brotli": 22078
   },
   "minified": {
-    "raw": 139498,
-    "gzip": 24257,
-    "brotli": 20799
+    "raw": 140461,
+    "gzip": 24396,
+    "brotli": 20884
   },
   "layers": [
     {
@@ -33,12 +33,12 @@
     },
     {
       "label": "state",
-      "raw": 4389,
+      "raw": 4401,
       "files": 1
     },
     {
       "label": "components",
-      "raw": 182126,
+      "raw": 184308,
       "files": 57
     }
   ],
@@ -52,6 +52,10 @@
       "raw": 7384
     },
     {
+      "name": "command-palette",
+      "raw": 5923
+    },
+    {
       "name": "popover",
       "raw": 5864
     },
@@ -60,16 +64,12 @@
       "raw": 5495
     },
     {
-      "name": "command-palette",
-      "raw": 5484
-    },
-    {
       "name": "list-row",
       "raw": 4966
     },
     {
       "name": "alert",
-      "raw": 4919
+      "raw": 4935
     },
     {
       "name": "button",
@@ -77,7 +77,7 @@
     },
     {
       "name": "select",
-      "raw": 4337
+      "raw": 4346
     },
     {
       "name": "otp-input",
@@ -85,7 +85,7 @@
     },
     {
       "name": "timeline",
-      "raw": 4052
+      "raw": 4084
     },
     {
       "name": "spinner",
@@ -117,11 +117,15 @@
     },
     {
       "name": "modal",
-      "raw": 3671
+      "raw": 3737
     },
     {
       "name": "switch",
       "raw": 3423
+    },
+    {
+      "name": "date-input",
+      "raw": 3375
     },
     {
       "name": "nav",
@@ -137,7 +141,7 @@
     },
     {
       "name": "segmented",
-      "raw": 3197
+      "raw": 3219
     },
     {
       "name": "scroll-spy",
@@ -152,10 +156,6 @@
       "raw": 3091
     },
     {
-      "name": "date-input",
-      "raw": 3029
-    },
-    {
       "name": "back-to-top",
       "raw": 3003
     },
@@ -164,8 +164,12 @@
       "raw": 2863
     },
     {
+      "name": "tooltip",
+      "raw": 2787
+    },
+    {
       "name": "toast",
-      "raw": 2715
+      "raw": 2731
     },
     {
       "name": "callout",
@@ -188,16 +192,16 @@
       "raw": 2531
     },
     {
+      "name": "range",
+      "raw": 2472
+    },
+    {
       "name": "field",
       "raw": 2439
     },
     {
       "name": "empty-state",
       "raw": 2426
-    },
-    {
-      "name": "range",
-      "raw": 2396
     },
     {
       "name": "steps",
@@ -229,15 +233,11 @@
     },
     {
       "name": "kbd",
-      "raw": 1948
+      "raw": 1954
     },
     {
       "name": "pagination",
       "raw": 1877
-    },
-    {
-      "name": "tooltip",
-      "raw": 1774
     },
     {
       "name": "panel-list",
@@ -260,12 +260,12 @@
       "raw": 1632
     },
     {
-      "name": "breadcrumbs",
-      "raw": 1518
+      "name": "search",
+      "raw": 1588
     },
     {
-      "name": "search",
-      "raw": 1447
+      "name": "breadcrumbs",
+      "raw": 1518
     },
     {
       "name": "trend",

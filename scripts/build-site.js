@@ -961,8 +961,10 @@ function renderModifierPreviews(meta) {
     /* Modifier auf das target-Class-Element anwenden. Wenn das Target schon
        eine andere ".X--*" Klasse hat, ersetze sie. Sonst append. */
     let modifiedHtml = baseHtml;
+    /* Ganze Klasse treffen, nicht ein Präfix: \b endet auch vor "-", damit
+       landete ".tooltip--start" auf class="tooltip-host" statt auf .tooltip. */
     const elementRe = new RegExp(
-      `(<[^>]*\\bclass=")([^"]*\\b${escapeRegex(targetClass)}\\b[^"]*)("[^>]*>)`
+      `(<[^>]*\\bclass=")((?:[^"]*\\s)?${escapeRegex(targetClass)}(?:\\s[^"]*)?)("[^>]*>)`
     );
     const match = elementRe.exec(modifiedHtml);
     if (!match) continue;
@@ -2134,6 +2136,16 @@ const SITE_CSS = `/* Site-Overlay — eigene Layout/Doc-Komponenten, baut aufs D
     flex-direction: column;
     gap: var(--space-8);
   }
+  /* Tooltips ragen über ihren Host hinaus. Die Tile schneidet sie nicht ab
+     und rückt den Host so, dass die Seite mit dem Tooltip Platz hat:
+     --start an den Endrand, --end an den Startrand. */
+  .site-modifier-tile__preview:has(> .tooltip-host) {
+    overflow: visible;
+    align-items: center;
+    padding-block: var(--space-40);
+  }
+  .site-modifier-tile__preview:has(.tooltip--start) { align-items: flex-end; }
+  .site-modifier-tile__preview:has(.tooltip--end) { align-items: flex-start; }
 
   .site-category { display: flex; flex-direction: column; gap: var(--space-12); margin-bottom: var(--space-32); }
   .site-category__title { font-size: var(--font-lg); margin: 0; }

@@ -6,7 +6,9 @@
  * Icon via background-image (kein zusätzliches Element nötig).
  *
  * CONTRACT:
- *   Optional: --search-icon-color
+ *   Keine eigenen Tokens. Das Icon liegt als Data-URI im background-image;
+ *   seine Farbe steht fest im SVG und ist für Custom Properties nicht
+ *   erreichbar.
  *
  * Struktur:
  *   <input type="search" class="search-input" placeholder="Buchungen suchen…">
@@ -23,7 +25,7 @@
   background-repeat: no-repeat;
   background-position: var(--space-12) center;
   background-size: 1rem 1rem;
-  padding-inline-start: calc(var(--space-12) * 2 + 1rem);
+  padding-inline-start: calc(var(--space-12) * 2 + var(--space-16));
 }
 
 /* Firefox zeigt ein Default-X-Button auf type=search — wegsperren */

@@ -17,7 +17,7 @@
  * CONTRACT:
  *   Optional:
  *     --date-indicator-opacity  (default 0.6)
- *     --date-range-separator    (default "—")
+ *     --date-range-separator    (default "—") Zeichen im leeren Separator
  *
  * Struktur:
  *   Single:
@@ -31,10 +31,14 @@
  *       <label class="field__label" for="dt-range-from">Zeitraum</label>
  *       <div class="date-range">
  *         <input type="date" id="dt-range-from" aria-label="Von">
- *         <span class="date-range__separator" aria-hidden="true">—</span>
+ *         <span class="date-range__separator" aria-hidden="true"></span>
  *         <input type="date" aria-label="Bis">
  *       </div>
  *     </div>
+ *
+ * Regel:
+ *   Der Separator bleibt im Markup leer, sein Zeichen kommt aus dem Token.
+ *   Steht Text im Element, gilt der Text und der Token wird nicht gelesen.
  */
 
 /* Webkit-Calendar-Picker-Indicator: mode-aware Färbung via filter:invert.
@@ -104,4 +108,9 @@
   color: var(--color-text-tertiary);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
+}
+
+/* Nur der leere Separator; Text im Markup bleibt unverändert. */
+.date-range__separator:empty::before {
+  content: var(--date-range-separator, "—");
 }
